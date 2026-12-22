@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Wardrobe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<div class="app">
+  <header class="top">
+    <button id="btnBack" class="icon hidden" aria-label="Back">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button id="btnAdd" class="icon" aria-label="Add item">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <h1 id="title">My Wardrobe</h1>
+    <nav id="tabs" class="tabs"></nav>
+    <div class="acts">
+      <button id="btnSearch" class="icon" aria-label="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      </button>
+      <button id="btnAddWide" class="pill-btn" aria-label="Add clothing">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Add Clothing</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== Closet ===== -->
+  <section id="stepHome" class="screen home">
+    <div id="searchBar" class="search hidden">
+      <input id="searchInput" type="search" placeholder="Search by name, brand or type">
+    </div>
+    <div id="stage">
+      <div id="stage3d"></div>
+      <p id="empty" class="empty hidden"></p>
+    </div>
+    <div class="controls">
+      <button id="btnPrev" class="arrow" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <svg id="arc" class="arc" viewBox="0 0 300 44">
+        <path class="track" d="M14 10 Q150 52 286 10"/>
+        <path class="tip" d="M14 10 l9 -1 M14 10 l4 8"/>
+        <path class="tip" d="M286 10 l-9 -1 M286 10 l-4 8"/>
+        <rect id="handle" x="-14" y="-5" width="28" height="10" rx="5"/>
+      </svg>
+      <button id="btnNext" class="arrow" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="caption">
+      <h2 id="itemName">&nbsp;</h2>
+      <p id="itemCount" class="count">&nbsp;</p>
+    </div>
+  </section>
+
+  <!-- ===== Outfit (coming soon) ===== -->
+  <section id="stepOutfit" class="screen hidden">
+    <div class="soon">
+      <svg viewBox="0 0 48 48"><path d="M17 8l-9 5 3 7 4-2v14h12V18l4 2 3-7-9-5c-1 3-3 4-4 4s-3-1-4-4z"/><path d="M27 26h10l2 16h-5l-2-10-2 10h-5z"/></svg>
+      <h2>Outfits are coming soon</h2>
+      <p class="muted">Mix items from your closet into looks and save them.</p>
+    </div>
+  </section>
+
+  <!-- ===== Add: pick type ===== -->
+  <section id="stepType" class="screen page hidden">
+    <p class="lead">What are you adding?</p>
+    <div id="types" class="types"></div>
+  </section>
+
+  <!-- ===== Add: camera ===== -->
+  <section id="stepCamera" class="screen page hidden">
+    <div class="frame">
+      <video id="video" playsinline autoplay muted></video>
+      <svg class="overlay" viewBox="0 0 300 400" preserveAspectRatio="none">
+        <g class="grid">
+          <line x1="100" y1="0" x2="100" y2="400"/><line x1="200" y1="0" x2="200" y2="400"/>
+          <line x1="0" y1="133.3" x2="300" y2="133.3"/><line x1="0" y1="266.6" x2="300" y2="266.6"/>
+        </g>
+        <g id="guide" class="guide"></g>
+      </svg>
+    </div>
+    <p id="hint" class="hint"></p>
+    <p class="muted center small">Shoot on a plain floor or wall for the cleanest cut-out.</p>
+    <button id="btnShoot" class="btn">Take photo</button>
+    <label class="btn ghost">Choose from library
+      <input id="file" type="file" accept="image/*" hidden>
+    </label>
+  </section>
+
+  <!-- ===== Add: background removal ===== -->
+  <section id="stepResult" class="screen page hidden">
+    <div class="result checker"><img id="resultImg" alt=""></div>
+    <p id="status" class="muted center small"></p>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="row">
+      <button id="btnRetake" class="btn ghost">Retake</button>
+      <button id="btnUse" class="btn" disabled>Use photo</button>
+    </div>
+  </section>
+
+  <!-- ===== Add: details ===== -->
+  <section id="stepInfo" class="screen page hidden">
+    <img id="infoThumb" class="thumb" alt="">
+    <label>Name <span class="muted">(optional)</span></label>
+    <input id="name" placeholder="e.g. Cream cardigan">
+    <label>Type</label>
+    <div id="infoType" class="chips"></div>
+    <label>Size</label>
+    <div id="sizes" class="chips"></div>
+    <input id="sizeEtc" placeholder="Or type a size (e.g. 100, 30, 270)" style="margin-top:8px">
+    <label>Brand <span class="muted">(optional)</span></label>
+    <input id="brand" placeholder="e.g. Stussy">
+    <button id="btnSave" class="btn">Save to closet</button>
+    <p id="msg" class="center small"></p>
+  </section>
+
+  <nav id="bottomNav" class="bottom">
+    <button data-tab="stepHome" class="on">
+      <svg viewBox="0 0 48 48"><path d="M24 10a4 4 0 1 1 4 4c-2 0-4 1-4 3v2L6 31c-2 1-1 4 1 4h34c2 0 3-3 1-4L24 19"/></svg>
+      <span>Closet</span>
+    </button>
+    <button data-tab="stepOutfit">
+      <svg viewBox="0 0 48 48"><path d="M17 8l-9 5 3 7 4-2v14h12V18l4 2 3-7-9-5c-1 3-3 4-4 4s-3-1-4-4z"/><path d="M27 26h10l2 16h-5l-2-10-2 10h-5z"/></svg>
+      <span>Outfit</span>
+    </button>
+  </nav>
+</div>
+
+<!-- item detail sheet -->
+<div id="sheet" class="sheet hidden">
+  <div class="sheet-card">
+    <div id="sheetBody"></div>
+    <div class="row">
+      <button id="sheetClose" class="btn ghost">Close</button>
+      <button id="sheetDelete" class="btn danger">Delete</button>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="guides.js"></script>
+<script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  } }
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

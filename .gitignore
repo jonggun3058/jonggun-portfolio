@@ -1,0 +1,14 @@
+# 맥·편집기 파일
+.DS_Store
+.vscode/
+
+# Firebase 임시 폴더·로그
+.firebase/
+*.log
+
+# Claude 개인 설정 (스킬은 올림)
+.claude/settings.local.json
+
+# 백업 파일 (git이 기록을 대신함)
+index.old.html
+index.backup-*.html

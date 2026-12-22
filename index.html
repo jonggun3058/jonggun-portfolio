@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonggun Yoon | Personal Portfolio</title>
+<meta name="description" content="불편함을 찾아 사이트와 앱으로 해결하는 윤종건의 포트폴리오">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" crossorigin>
+<style>
+  :root {
+    --paper: #f0e9df;           /* 바탕 종이 */
+    --card: #f3eee6;            /* 명함·카드 종이 (조금 더 밝게) */
+    --ink: #1d1b17;             /* 글자 */
+    --ink-soft: #4a463f;
+    --muted: #8a8478;
+    --rule: #b9b1a4;            /* 가는 선 */
+    --olive: #4b4a23;           /* 모노그램 색 */
+    --hover: #e4e0cf;           /* 메뉴 강조 */
+    /* 고급 세리프: 제목 Cormorant, 본문 EB Garamond, 한글 Noto Serif KR(명조) */
+    --serif: 'Cormorant Garamond', 'Noto Serif KR', serif;
+    --sans: 'Figtree', 'Pretendard', -apple-system, sans-serif;   /* 고딕체 */
+    --kr: 'Noto Serif KR', serif;
+    --pad: clamp(20px, 5vw, 80px);
+    /* 종이 질감 ① 고운 입자 */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    /* ② 은은한 얼룩(면지의 고르지 않은 두께감) */
+    --mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .34 0 0 0 0 .22 0 0 0 .22 -.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+    /* ③ 엠보싱 요철: 노이즈를 높낮이로 보고 왼쪽 위에서 빛을 비춰 오돌토돌한 수채화지 표면을 만든다
+          (평평한 곳은 중간 회색 → overlay로 겹치면 튀어나온 곳은 밝게, 들어간 곳은 어둡게) */
+    --emboss: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.24' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='4' diffuseConstant='1' lighting-color='%23939393'%3E%3CfeDistantLight azimuth='225' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+    /* 레터프레스: 종이에 눌러 찍힌 듯한 빛 */
+    --press: 0 1px 0 rgba(255, 255, 255, .65), 0 -0.5px 0 rgba(60, 45, 25, .12);
+    /* 얼룩은 반복하지 않고 한 장으로 덮어서 이음새가 안 보이게 */
+    --paper-bg: var(--grain), var(--mottle) center / cover no-repeat, var(--paper);
+    --card-bg: var(--grain), var(--mottle) center / cover no-repeat, var(--card);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.75;
+    background: var(--paper-bg); -webkit-font-smoothing: antialiased; word-break: keep-all;
+    font-feature-settings: "kern", "liga"; text-rendering: optimizeLegibility;
+  }
+  /* ⑤ 요철 무늬를 페이지 전체(명함·카드·글자 포함)에 덮는다. 스크롤하면 종이와 함께 움직임 */
+  body { position: relative; }
+  body::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 30;
+    background: var(--emboss); mix-blend-mode: overlay; opacity: .9;
+  }
+  h1, h2, .mono { text-shadow: var(--press); }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--hover); }
+
+  /* ---------- 상단 ---------- */
+  .top {
+    position: sticky; top: 0; z-index: 10; display: flex; align-items: flex-end; gap: 20px;
+    padding: 22px var(--pad) 0; background: var(--paper-bg); background-attachment: fixed;
+  }
+  body { background-attachment: fixed; }
+  .mono { font-family: var(--serif); font-weight: 600; letter-spacing: .02em; }
+  .top .mono { font-size: 34px; line-height: 1; padding-bottom: 6px; }
+  .top .line { flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 22px;
+    border-bottom: 1px solid rgba(29,27,23,.5); padding-bottom: 10px; font-size: clamp(15px, 1.15vw, 19px); letter-spacing: .01em; }
+  .top nav a { transition: opacity .2s; }
+  .top nav a:hover { opacity: .55; }
+  .top nav .sep { color: var(--ink-soft); margin: 0 .9em; }
+
+  /* ---------- 명함 ---------- */
+  .hero { min-height: calc(100vh - 80px); min-height: calc(100svh - 80px); display: grid; place-items: center; padding: clamp(32px, 8vh, 110px) calc(var(--pad) + clamp(0px, 4.5vw, 76px)); }
+  .card {
+    width: min(100%, 1360px); display: grid; grid-template-columns: 1.25fr 1px 1fr; gap: clamp(28px, 5vw, 70px);
+    padding: clamp(36px, 5vw, 80px) clamp(28px, 5.4vw, 90px);
+    background: var(--card-bg);
+    /* 두꺼운 코튼지: 윗면 하이라이트 + 얇은 단면 + 부드러운 그림자 */
+    box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 0 0 1px rgba(120,100,70,.06),
+      0 2px 3px rgba(60,45,25,.10), 0 16px 32px -12px rgba(60,45,25,.28);
+    animation: rise .9s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  .card .monogram { color: var(--olive); font-size: clamp(30px, 2.6vw, 44px); line-height: 1; }
+  .card .monogram::after { content: ''; display: block; width: 74px; height: 1.5px; background: var(--olive); margin: 22px 0 18px; }
+  .card h1 { margin: 0; white-space: nowrap; font-family: var(--serif); font-weight: 600; font-size: clamp(48px, 7.4vw, 132px); line-height: .95; letter-spacing: -0.035em; margin-left: -.07em; }
+  .card .sub { margin: 12px 0 0; font-family: var(--sans); font-size: clamp(26px, 2.75vw, 46px); font-weight: 400; letter-spacing: .04em; line-height: 1.2; }
+  .card .desc { margin: clamp(28px, 4vw, 52px) 0 0; font-size: clamp(17px, 1.5vw, 25px); letter-spacing: .03em; line-height: 1.45; color: var(--ink); max-width: 27ch; }
+  .card .divider { background: var(--ink-soft); opacity: .7; }
+  .card .right { display: flex; flex-direction: column; justify-content: center; }
+  .menu a {
+    display: flex; align-items: center; justify-content: space-between; padding: .45em .55em;
+    font-family: var(--sans); font-weight: 400; letter-spacing: .01em;
+    font-size: clamp(26px, 2.3vw, 38px); border-bottom: 1px solid var(--rule); transition: background .25s, padding .25s;
+  }
+  .menu a svg { width: .9em; height: .9em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
+  .menu a:hover, .menu a:focus-visible, .menu:not(:hover) a:first-child { background: var(--hover); outline: none; }
+  .menu a:hover svg { transform: translateX(5px); }
+  .card .email { margin-top: clamp(28px, 5vw, 70px); padding-left: .55em; font-size: clamp(17px, 1.4vw, 23px); letter-spacing: .14em; }
+  .card .email:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .scroll-hint { margin-top: 28px; font-size: 13px; letter-spacing: .2em; color: var(--muted); text-transform: uppercase; }
+
+  /* ---------- 아래 섹션 (한국어 내용) ---------- */
+  main { width: min(100% - 2 * var(--pad), 1200px); margin: 0 auto; }
+  section.block { padding: clamp(60px, 10vw, 130px) 0 0; scroll-margin-top: 80px; }
+  .eyebrow { display: flex; align-items: center; gap: 16px; font-size: 14px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: clamp(24px, 3vw, 40px); }
+  .eyebrow::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+  h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.2; margin: 0; letter-spacing: -0.01em; }
+  h2 span { font-family: var(--kr); font-weight: 600; letter-spacing: -0.04em; font-size: .88em; line-height: 1.4; }
+  h3, .steps b { font-family: var(--kr); }
+  .lead { font-size: clamp(17px, 1.3vw, 20px); color: var(--ink-soft); margin: 0; }
+  .two { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 5vw, 80px); align-items: start; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 36px; border-top: 1px solid var(--rule); }
+  .steps div { padding: 22px 22px 6px 0; }
+  .steps div + div { padding-left: 22px; border-left: 1px solid var(--rule); }
+  .num { font-family: var(--serif); font-size: 22px; color: var(--olive); }
+  .steps b { display: block; font-size: 20px; font-weight: 600; margin: 4px 0 2px; }
+  .steps small, .tag { font-size: 15px; color: var(--muted); }
+  .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .skills span { border: 1px solid var(--rule); padding: 3px 14px; font-size: 14px; color: var(--ink-soft); }
+
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink-soft); }
+  .three article { padding: 28px 28px 30px 0; }
+  .three article + article { padding-left: 28px; border-left: 1px solid var(--rule); }
+  .three h3 { font-size: 22px; font-weight: 600; margin: 8px 0 8px; }
+  .three p { margin: 0 0 18px; color: var(--ink-soft); }
+
+  /* 프로젝트: 작은 종이 카드 */
+  .works { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: clamp(18px, 2.4vw, 32px); }
+  .work {
+    display: flex; flex-direction: column; background: var(--card-bg); padding: 30px 30px 26px;
+    box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 1px rgba(120,100,70,.08), 0 1px 1px rgba(60,45,25,.08), 0 12px 28px -14px rgba(60,45,25,.3);
+    transition: transform .3s, box-shadow .3s;
+  }
+  .work:hover { transform: translateY(-4px); box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 1px rgba(120,100,70,.08), 0 2px 4px rgba(60,45,25,.06), 0 20px 36px -14px rgba(60,45,25,.36); }
+  .work .meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; color: var(--muted); letter-spacing: .04em; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+  .work h3 { font-size: 26px; font-weight: 600; margin: 20px 0 10px; letter-spacing: -0.02em; }
+  .work p { margin: 0; color: var(--ink-soft); flex: 1; }
+  .work .go { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; font-size: 16px; }
+  .work .go svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
+  .work:hover .go svg { transform: translateX(4px); }
+  .work.next { background: none; box-shadow: none; border: 1px dashed var(--rule); align-items: center; justify-content: center; text-align: center; min-height: 260px; color: var(--muted); }
+  .work.next:hover { transform: none; }
+  .tbd { color: var(--muted); font-style: italic; }
+
+  .contact { border-top: 1px solid var(--ink-soft); }
+  .contact > * { display: grid; grid-template-columns: 160px 1fr auto; align-items: center; gap: 16px; padding: 22px 6px; border-bottom: 1px solid var(--rule); font-size: clamp(18px, 1.6vw, 24px); }
+  .contact .k { font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .contact a { transition: background .25s; }
+  .contact a:hover { background: var(--hover); }
+  .contact svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---------- 하단 ---------- */
+  footer { margin: clamp(80px, 12vw, 160px) var(--pad) 0; padding: 14px 0 26px; border-top: 1px solid var(--ink-soft); display: flex; justify-content: space-between; align-items: center; font-size: 15px; color: var(--ink-soft); }
+  footer .mono { font-size: 24px; color: var(--ink); }
+
+  /* 스크롤하면 부드럽게 나타나기 */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .card { animation: none; } }
+
+  /* ---------- 좁은 화면: 명함을 세로로 ---------- */
+  @media (max-width: 860px) {
+    .hero { padding-left: var(--pad); padding-right: var(--pad); }
+    .card { grid-template-columns: 1fr; }
+    .card h1 { white-space: normal; font-size: clamp(52px, 13vw, 96px); }
+    .card .divider { height: 1px; }
+    .two, .steps, .three { grid-template-columns: 1fr; }
+    .steps div + div, .three article + article { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+    .three article { padding-right: 0; }
+    .contact > * { grid-template-columns: 1fr auto; }
+    .contact .k { grid-column: 1 / -1; }
+  }
+  @media (max-width: 520px) {
+    .top nav .sep { display: none; }
+    .top .line { gap: 14px; font-size: 15px; }
+    .top .mono { font-size: 28px; }
+    footer { flex-direction: column; align-items: flex-start; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="mono" href="#top" aria-label="맨 위로">JGY</a>
+  <div class="line">
+    <nav>
+      <a href="#about">About</a> <span class="sep">/</span>
+      <a href="#work">Work</a> <span class="sep">/</span>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 명함 -->
+<section class="hero" id="top">
+  <div class="card">
+    <div class="left">
+      <div class="mono monogram">JGY</div>
+      <h1>Jonggun Yoon</h1>
+      <p class="sub">Personal Portfolio</p>
+      <p class="desc">Finding everyday inconveniences and solving them with sites &amp; apps.</p>
+    </div>
+    <div class="divider" aria-hidden="true"></div>
+    <div class="right">
+      <nav class="menu">
+        <a href="#about">About<svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a href="#work">Projects<svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a href="#contact">Contact<svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      </nav>
+      <a class="email" href="mailto:alskdjfhzxc@gmail.com">alskdjfhzxc@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<main>
+  <!-- 01 About -->
+  <section class="block reveal" id="about">
+    <div class="eyebrow">01 — About</div>
+    <div class="two">
+      <h2><span>불편함을 찾아<br>서비스로 해결하는 사람</span></h2>
+      <div>
+        <p class="lead">일상이나 특정 분야의 불편함을 찾아 사이트와 앱으로 해결하는 것을 목표로 합니다. AI와 함께 바이브코딩으로 아이디어를 구체화하고, 설계하고, 직접 구현합니다.</p>
+        <div class="steps">
+          <div><span class="num">01</span><b>불편함 찾기</b><small>일상 속 문제 발견</small></div>
+          <div><span class="num">02</span><b>설계</b><small>AI와 아이디어 구체화</small></div>
+          <div><span class="num">03</span><b>구현</b><small>바이브코딩으로 직접 구현</small></div>
+        </div>
+        <div class="skills"><span>Java</span><span>SQL</span><span>Python</span><span>바이브코딩</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Strengths -->
+  <section class="block reveal" id="strengths">
+    <div class="eyebrow">02 — Strengths</div>
+    <div class="three">
+      <article><span class="num">i.</span><h3>아이디어 구현 경험</h3><p>다양한 AI 에이전트를 이용해 여러 사이트를 만들어 봤습니다.</p><span class="tag">AI Agent Collaboration</span></article>
+      <article><span class="num">ii.</span><h3>새로운 도구 습득</h3><p>Java, SQL, Python 기초를 바탕으로 새로운 도구와 개념을 필요한 부분부터 익힙니다.</p><span class="tag">Java · SQL · Python</span></article>
+      <article><span class="num">iii.</span><h3>문제 중심 접근</h3><p>기술보다 불편함을 먼저 찾고, 설계부터 구현까지 이어서 진행합니다.</p><span class="tag">End-to-End</span></article>
+    </div>
+  </section>
+
+  <!-- 03 Work -->
+  <section class="block reveal" id="work">
+    <div class="eyebrow">03 — Projects</div>
+    <div class="works">
+      <a class="work" href="closet-app/">
+        <div class="meta"><span>2026.12</span><span>Three.js · RMBG-1.4 · Google Sheets</span></div>
+        <h3>온라인 옷장</h3>
+        <p>옷은 쌓이는데 뭐가 있는지 몰라 새 옷만 사게 되는 불편함을 해결합니다. 윤곽선 가이드로 옷을 찍으면 배경을 지워 저장하고, 3D 옷걸이 레일에서 내 옷장을 한눈에 넘겨 봅니다.</p>
+        <span class="go">사이트 열기<svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="work" href="https://camera-simulator-one.vercel.app/" target="_blank" rel="noopener">
+        <div class="meta"><span class="tbd">기간 미정</span><span>JavaScript · Canvas</span></div>
+        <h3>카메라 시뮬레이터</h3>
+        <p>조리개·셔터·ISO·화각·화이트밸런스를 바꾸면 같은 장면이 어떻게 달라지는지 실시간으로 체험합니다. 화면을 클릭해 초점을 맞추고, 히스토그램으로 밝기를 확인할 수 있습니다.</p>
+        <span class="go">사이트 열기<svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <div class="work next">
+        <div><span class="num">+</span><h3 style="margin:6px 0 4px;font-size:22px">다음 프로젝트</h3><p>진행 예정인 프로젝트가 이곳에 추가됩니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Contact -->
+  <section class="block reveal" id="contact">
+    <div class="eyebrow">04 — Contact</div>
+    <div class="contact">
+      <a href="mailto:alskdjfhzxc@gmail.com"><span class="k">Email</span><span>alskdjfhzxc@gmail.com</span><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <div><span class="k">GitHub</span><span class="tbd">준비 중</span><span></span></div>
+      <div><span class="k">Blog · etc.</span><span class="tbd">준비 중</span><span></span></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 Jonggun Yoon. All rights reserved.</span>
+  <a class="mono" href="#top" aria-label="맨 위로">JGY</a>
+</footer>
+
+<script>
+  // 스크롤해서 화면에 들어오면 섹션이 부드럽게 나타남
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
