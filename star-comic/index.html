@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>별의 기묘한 모험 | Jonggun Yoon</title>
+<meta name="description" content="자유를 꿈꾼 별의 4컷 만화">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Figtree:wght@400;500&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" crossorigin>
+<style>
+  /* 포트폴리오와 같은 종이 질감 */
+  :root {
+    --paper: #f0e9df; --card: #f3eee6; --ink: #1d1b17; --ink-soft: #4a463f; --muted: #8a8478; --rule: #b9b1a4; --olive: #4b4a23;
+    --serif: 'Cormorant Garamond', 'Noto Serif KR', serif;
+    --sans: 'Figtree', 'Pretendard', -apple-system, sans-serif;
+    --kr: 'Noto Serif KR', serif;
+    --pad: clamp(20px, 5vw, 80px);
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .34 0 0 0 0 .22 0 0 0 .22 -.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+    --emboss: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='2' seed='3' stitchTiles='stitch' result='a'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03' numOctaves='3' seed='8' stitchTiles='stitch' result='b'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='2' seed='4' stitchTiles='stitch' result='c'/%3E%3CfeComposite in='a' in2='b' operator='arithmetic' k1='0' k2='.6' k3='.45' k4='0' result='ab'/%3E%3CfeComposite in='ab' in2='c' operator='arithmetic' k1='0' k2='1' k3='.35' k4='0'/%3E%3CfeDiffuseLighting surfaceScale='2.2' diffuseConstant='1' lighting-color='%23939393'%3E%3CfeDistantLight azimuth='225' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23f%29'/%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; position: relative; color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.7; word-break: keep-all;
+    background: var(--grain), var(--mottle) center / cover no-repeat, var(--paper); background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 30; background: var(--emboss); mix-blend-mode: overlay; opacity: .9; }
+  a { color: inherit; text-decoration: none; }
+
+  .top { display: flex; align-items: flex-end; gap: 20px; padding: 22px var(--pad) 0; }
+  .mono { font-family: var(--serif); font-weight: 600; letter-spacing: .02em; font-size: 34px; line-height: 1; padding-bottom: 6px; }
+  .top .line { flex: 1; display: flex; justify-content: flex-end; border-bottom: 1px solid rgba(29,27,23,.5); padding-bottom: 10px; font-size: clamp(15px, 1.15vw, 19px); }
+  .back { display: inline-flex; align-items: center; gap: 8px; transition: opacity .2s; }
+  .back:hover { opacity: .55; }
+  .back svg, .end svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+  header.title { text-align: center; padding: clamp(56px, 10vh, 120px) var(--pad) clamp(36px, 6vh, 64px); }
+  .eyebrow { font-size: 14px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+  h1 { font-family: var(--kr); font-weight: 700; font-size: clamp(38px, 6vw, 76px); letter-spacing: -0.04em; line-height: 1.2; margin: 14px 0 12px; text-shadow: 0 1px 0 rgba(255,255,255,.65); }
+  .lede { color: var(--ink-soft); margin: 0; }
+  .rule { width: 74px; height: 1.5px; background: var(--olive); margin: 26px auto 0; }
+
+  /* 컷: 종이 액자에 끼운 그림처럼 */
+  main { width: min(100% - 2 * var(--pad), 620px); margin: 0 auto; display: grid; gap: clamp(36px, 7vh, 72px); }
+  figure { margin: 0; }
+  .frame { background: var(--card); padding: clamp(10px, 2vw, 16px); box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 0 0 1px rgba(120,100,70,.06), 0 2px 3px rgba(60,45,25,.10), 0 16px 32px -12px rgba(60,45,25,.28); }
+  /* 그림은 종이 질감 위에 올려 원본 그대로 보이게 */
+  .frame img { display: block; width: 100%; height: auto; aspect-ratio: 1; position: relative; z-index: 31; }
+  figcaption { display: flex; justify-content: space-between; margin-top: 12px; font-size: 14px; letter-spacing: .14em; color: var(--muted); }
+  figcaption b { font-family: var(--serif); font-size: 20px; font-weight: 600; letter-spacing: .02em; color: var(--olive); }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+  .end { text-align: center; padding: clamp(56px, 10vh, 110px) var(--pad) 0; }
+  .end p { font-family: var(--kr); font-size: clamp(20px, 2.2vw, 26px); margin: 0 0 26px; }
+  /* 다 보고 돌아가는 버튼 */
+  .home-btn { display: inline-flex; align-items: center; gap: 12px; padding: 16px 30px; font-size: 17px; letter-spacing: .04em;
+    background: var(--ink); color: var(--paper); box-shadow: 0 2px 3px rgba(60,45,25,.18), 0 12px 24px -10px rgba(60,45,25,.4);
+    transition: transform .25s, box-shadow .25s, background .25s; }
+  .home-btn:hover, .home-btn:focus-visible { background: var(--olive); transform: translateY(-2px); outline: none; }
+  .home-btn svg { transition: transform .25s; }
+  .home-btn:hover svg { transform: translateX(-4px); }
+  footer { margin: clamp(70px, 10vw, 130px) var(--pad) 0; padding: 14px 0 26px; border-top: 1px solid var(--ink-soft); display: flex; justify-content: space-between; align-items: center; font-size: 15px; color: var(--ink-soft); }
+  footer .mono { font-size: 24px; padding: 0; color: var(--ink); }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a class="mono" href="../" aria-label="포트폴리오로">JGY</a>
+  <div class="line">
+    <a class="back" href="../#work"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>Portfolio</a>
+  </div>
+</div>
+
+<header class="title">
+  <div class="eyebrow">Four-cut Comic</div>
+  <h1>별의 기묘한 모험</h1>
+  <p class="lede">자유를 꿈꾼 별 하나의 짧은 밤 이야기</p>
+  <div class="rule"></div>
+</header>
+
+<main>
+  <figure class="reveal"><div class="frame"><img src="panel1.jpg" width="608" height="608" alt="1컷: 밤하늘을 날아가는 노란 별이 '자유다~!' 하고 외친다."></div><figcaption><b>01</b><span>자유다~!</span></figcaption></figure>
+  <figure class="reveal"><div class="frame"><img src="panel2.jpg" width="608" height="608" alt="2컷: 초승달에 앉은 소년이 별 모양 미끼를 매단 낚싯대를 드리우고, 별이 미끼에 이끌린다." loading="lazy"></div><figcaption><b>02</b><span>반짝이는 무언가</span></figcaption></figure>
+  <figure class="reveal"><div class="frame"><img src="panel3.jpg" width="608" height="608" alt="3컷: 낚싯줄에 걸린 별이 놀라 '어라…?' 하고, 소년은 신나서 주먹을 쥔다." loading="lazy"></div><figcaption><b>03</b><span>어라…?</span></figcaption></figure>
+  <figure class="reveal"><div class="frame"><img src="panel4.jpg" width="608" height="608" alt="4컷: 별이 '별따먹자' 과자 봉지 속에 담겨 진열대에 놓여 있고, 뾰로통한 표정을 짓는다." loading="lazy"></div><figcaption><b>04</b><span>별따먹자</span></figcaption></figure>
+</main>
+
+<section class="end reveal">
+  <p>— 끝 —</p>
+  <a class="home-btn" href="../#work"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>포트폴리오로 돌아가기</a>
+</section>
+
+<footer>
+  <span>© 2026 Jonggun Yoon. All rights reserved.</span>
+  <a class="mono" href="../">JGY</a>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
