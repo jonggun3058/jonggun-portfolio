@@ -10,6 +10,7 @@
   - 따로 보는 페이지 `star-comic/` (컷 4장 `panel1~4.jpg`를 위에서 아래로, 포트폴리오와 같은 종이 스타일, 그림은 질감 없이 원본 그대로)
   - 포트폴리오 Projects에 "만화 보기" 카드 추가 → `star-comic/`로 이동
   - 만화 끝에 "포트폴리오로 돌아가기" 버튼 → 포트폴리오 Projects 섹션으로
+- **천체 이벤트 알리미(Look Up)** 카드 추가 (배포됨): Projects에서 카메라 시뮬레이터 다음 → https://look-up-black.vercel.app (Vercel, 코드는 Overwatch healpack map 저장소 `look-up/`)
 - **GitHub 시작**: 공개 저장소 `jonggun3058/jonggun-portfolio`에 첫 커밋. 백업 파일·Firebase 임시 폴더는 `.gitignore`로 제외
   - 폰트: 이름·JGY·섹션 제목은 세리프, 메뉴·부제·설명·본문은 고딕체(Figtree + Pretendard). 색감은 유지
   - 남은 빈칸: 카메라 카드 기간, GitHub·블로그 주소 (GitHub 저장소는 생김: https://github.com/jonggun3058/jonggun-portfolio)
@@ -31,6 +32,7 @@
 
 ## 2026-12-22
 **한 일**
+- **포트폴리오에 "천체 이벤트 알리미" 카드 추가** (`index.html`, `public/index.html` 둘 다, 배포됨). 진행 중이던 만화 카드 설명 삭제 수정은 손대지 않고 커밋에서 제외
 - **옷장 앱 PC 화면**: 사용자 시안대로 한 줄 헤더, 이름 옆 ‹ › 화살표, 구분선 아래 하단 탭 (배포됨)
 - **포트폴리오 명함 리디자인**: 크림색 종이 명함 + 아래 한국어 섹션 스크롤 (배포됨, 이전 버전 백업 `index.backup-2026-12-22.html`)
 - **포트폴리오 종이 질감·폰트** (배포됨, 백업 `index.backup-card.html`)
