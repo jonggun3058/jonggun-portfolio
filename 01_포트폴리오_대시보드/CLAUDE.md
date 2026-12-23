@@ -11,6 +11,7 @@
    - 포트폴리오: `index.html` → `public/index.html`
    - 옷장 앱: `../02_온라인_옷장/`의 `index.html app.js closet3d.js cutout.js guides.js style.css config.js` → `public/closet-app/`
    - 만화: `../03_별의_기묘한_모험/`의 `index.html panel1.jpg panel2.jpg panel3.jpg panel4.jpg` → `public/star-comic/`
+   - 숨은그림 찾기: `../04_복셀_숨은그림찾기/`의 `index.html`과 `*.js` 전부 → `public/voxel-room/`
 2. 이 폴더에서 배포한다.
    ```bash
    cd 01_포트폴리오_대시보드

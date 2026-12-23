@@ -17,6 +17,7 @@ description: Firebase 배포 전 점검. "배포 전 확인", "deploy-check", "�
      - `01_포트폴리오_대시보드/index.html` ↔ `01_포트폴리오_대시보드/public/index.html`
      - `02_온라인_옷장/`의 `index.html app.js closet3d.js cutout.js guides.js style.css config.js` ↔ `public/closet-app/`
      - `03_별의_기묘한_모험/`의 `index.html panel1~4.jpg` ↔ `public/star-comic/`
+     - `04_복셀_숨은그림찾기/`의 `index.html *.js` ↔ `public/voxel-room/`
    - 다르면 어느 쪽이 더 최신인지(수정 시간) 알려주고, 복사 여부는 사용자에게 묻는다.
    - Google Drive 폴더라 읽기가 시간 초과되면 한 번 더 시도하고, 계속 실패하면 Drive 연결 문제라고 알린다.
 

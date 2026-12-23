@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>돌려보는 숨은그림 찾기</title>
+<style>
+  :root { --bg:#22363d; --cream:#fff3dc; --ink:#3a2c20; --accent:#e2703a; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; overflow:hidden; background:var(--bg); color:var(--cream);
+    font-family:"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif; word-break:keep-all; }
+  body { display:flex; flex-direction:column; height:100dvh; }
+  #stage { position:relative; flex:1; min-height:0; }
+  #stage canvas { position:absolute; inset:0; display:block; cursor:grab; }
+  #stage canvas:active { cursor:grabbing; }
+  #top { position:absolute; z-index:1; inset:0 0 auto; padding:calc(12px + env(safe-area-inset-top)) 12px 0; pointer-events:none; }
+  #stages { position:absolute; left:12px; display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+  #stages button { pointer-events:auto; display:flex; align-items:center; gap:8px; background:rgb(12 18 24 / .72); }
+  #stages button[aria-current] { background:var(--cream); color:var(--ink); }
+  #stages small { font-size:12px; opacity:.75; }
+  #msg { width:fit-content; max-width:100%; margin:0 auto; padding:6px 14px; border-radius:6px; background:rgb(12 18 24 / .6);
+    text-align:center; font-size:17px; font-weight:600; pointer-events:none; }
+  #tray { display:flex; justify-content:center; align-items:center; gap:16px; background:var(--cream); color:var(--ink);
+    padding:8px 16px calc(8px + env(safe-area-inset-bottom)); }
+  #list { display:grid; grid-template-columns:repeat(var(--n,12),58px); gap:2px; margin:0; padding:0; list-style:none; }
+  #list li { display:flex; flex-direction:column; align-items:center; font-size:12px; line-height:1.3; }
+  #list img { width:42px; height:42px; }
+  #list li.done { color:#2f7d4f; font-weight:700; }
+  #list li.done img { opacity:.25; }
+  #tools { display:flex; gap:8px; }
+  button { font:inherit; font-size:15px; min-height:44px; padding:0 14px; border:0; border-radius:6px; background:var(--ink); color:var(--cream); cursor:pointer; white-space:nowrap; }
+  button:disabled { opacity:.4; cursor:default; }
+  button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .miss { position:fixed; width:26px; height:26px; margin:-13px; border:2px solid var(--cream); border-radius:50%;
+    pointer-events:none; animation:miss .4s ease-out forwards; }
+  @keyframes miss { from { transform:scale(.3); opacity:.9; } to { transform:scale(1.3); opacity:0; } }
+  @media (max-width:900px) {
+    #stages { position:static; flex-direction:row; justify-content:center; gap:4px; margin-bottom:8px; }
+    #stages button { flex-direction:column; align-items:center; gap:0; padding:4px 8px; font-size:13px; }
+    #tray { flex-direction:column; gap:8px; padding-inline:8px; }
+    #list { grid-template-columns:repeat(6,1fr); width:100%; max-width:480px; }
+    #list img { width:34px; height:34px; }
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<main id="stage"><header id="top"><nav id="stages" aria-label="스테이지"></nav><p id="msg" role="status">문을 여는 중</p></header></main>
+<div id="tray">
+  <ul id="list" aria-label="찾을 물건"></ul>
+  <div id="tools"><button id="hint" type="button">힌트</button><button id="again" type="button">처음부터</button></div>
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
