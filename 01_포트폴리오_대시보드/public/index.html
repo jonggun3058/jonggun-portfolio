@@ -56,10 +56,20 @@
   ::selection { background: var(--hover); }
 
   /* ---------- 상단 ---------- */
+  /* 헤더 A안: 맨 위에서는 페이지와 한 몸(투명) → 내려 읽으면 위로 숨고 → 위로 올리면 종이 띠로 다시 내려옴
+     종이 띠는 자기 질감을 따로 가져서(z-index로 페이지 요철 무늬보다 위) 스크롤해도 무늬가 미끄러지지 않는다 */
   .top {
-    position: sticky; top: 0; z-index: 10; display: flex; align-items: flex-end; gap: 20px;
-    padding: 22px var(--pad) 0; background: var(--paper-bg); background-attachment: fixed;
+    position: sticky; top: 0; z-index: 40; display: flex; align-items: flex-end; gap: 20px;
+    padding: 22px var(--pad) 14px; background: transparent;
+    transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .3s, background-color .3s;
   }
+  .top.solid {
+    background: var(--emboss), var(--grain), var(--card);
+    background-blend-mode: overlay, normal, normal;
+    box-shadow: 0 -1px 0 rgba(255,255,255,.7) inset, 0 1px 1px rgba(60,45,25,.08), 0 10px 24px -12px rgba(60,45,25,.35);
+  }
+  .top.hide { transform: translateY(-110%); }
+  @media (prefers-reduced-motion: reduce) { .top { transition: none; } }
   body { background-attachment: fixed; }
   .mono { font-family: var(--serif); font-weight: 600; letter-spacing: .02em; }
   .top .mono { font-size: 34px; line-height: 1; padding-bottom: 6px; }
@@ -292,6 +302,23 @@
 </footer>
 
 <script>
+  // 헤더 A안: 스크롤 방향을 보고 숨기거나 종이 띠로 보여 준다
+  (function () {
+    const top = document.querySelector('.top');
+    let lastY = scrollY, ticking = false;
+    function update() {
+      const y = scrollY, h = top.offsetHeight;
+      if (y <= 4) top.classList.remove('solid', 'hide');                    // 맨 위: 페이지와 한 몸
+      else if (y > lastY + 4 && y > h) top.classList.add('hide');           // 내려 읽는 중: 숨김
+      else if (y < lastY - 4) top.classList.add('solid'), top.classList.remove('hide'); // 위로 올림: 종이 띠
+      if (Math.abs(y - lastY) > 4 || y <= 4) lastY = y;
+      ticking = false;
+    }
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    // 키보드(Tab)로 헤더 메뉴에 들어오면 숨어 있던 헤더를 다시 보여 준다
+    top.addEventListener('focusin', () => top.classList.remove('hide'));
+  })();
+
   // 스크롤해서 화면에 들어오면 섹션이 부드럽게 나타남
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
