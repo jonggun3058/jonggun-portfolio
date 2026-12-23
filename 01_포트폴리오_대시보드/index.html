@@ -5,12 +5,12 @@
 <script>document.documentElement.classList.add('js');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jonggun Yoon | Personal Portfolio</title>
-<meta name="description" content="불편함을 찾아 사이트와 앱으로 해결하는 윤종건의 포트폴리오">
+<meta name="description" content="불편함의 매듭을 작업으로 풀다 — 윤종건의 포트폴리오">
 <!-- 링크 미리보기 (카카오톡·문자·SNS): 명함 한 장 이미지 -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jonggun-portfolio-1218.web.app/">
 <meta property="og:title" content="Jonggun Yoon | Personal Portfolio">
-<meta property="og:description" content="불편함을 찾아 사이트와 앱으로 해결하는 윤종건의 포트폴리오">
+<meta property="og:description" content="불편함의 매듭을 작업으로 풀다 — 윤종건의 포트폴리오">
 <meta property="og:image" content="https://jonggun-portfolio-1218.web.app/og-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -183,19 +183,36 @@
 
   /* 프로젝트: 작은 종이 카드 */
   .works { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: clamp(18px, 2.4vw, 32px); }
-  .work {
-    display: flex; flex-direction: column; background: var(--card-bg); padding: 30px 30px 26px;
-    box-shadow: var(--shadow-card);
-    transition: transform .3s, box-shadow .3s;
+  /* 프로젝트 카드: 앞면·뒷면을 같은 칸에 겹쳐 놓고(grid) 더 높은 쪽에 높이를 맞춘다 */
+  .work { display: block; perspective: 1600px; transition: transform .3s; }
+  .work:hover, .work:focus-within { transform: translateY(-4px); }
+  .work-inner { display: grid; height: 100%; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.3,.7,.2,1); }
+  .work.flipped .work-inner { transform: rotateY(180deg); }
+  .work-face {
+    grid-area: 1 / 1; display: flex; flex-direction: column; background: var(--card-bg); padding: 30px 30px 26px;
+    box-shadow: var(--shadow-card); transition: box-shadow .3s;
+    -webkit-backface-visibility: hidden; backface-visibility: hidden;
   }
-  .work:hover, .work:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+  .work-face.wback { transform: rotateY(180deg); }
+  .work:hover .work-face, .work:focus-within .work-face { box-shadow: var(--shadow-lift); }
+  .work.flippable .work-face { cursor: pointer; }
+  .work .actions { margin-top: auto; padding-top: 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .work .actions .go { margin: 0; padding: 0; }
+  .work .actions .go:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .work .more {
+    display: inline-flex; align-items: center; gap: 6px; padding: 2px 0; background: none; border: 0; border-bottom: 1px solid var(--rule);
+    color: var(--ink-soft); font: 14px/1.5 var(--sans); letter-spacing: .04em; cursor: pointer; transition: color .2s, border-color .2s;
+  }
+  .work .more:hover { color: var(--ink); border-color: var(--ink-soft); }
+  .work .more:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
+  .work .more svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .work .meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; color: var(--muted); letter-spacing: .04em; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
   .work h3 { font-size: var(--h3-l); font-weight: 600; margin: 20px 0 10px; letter-spacing: -0.02em; }
   .work p { margin: 0; color: var(--ink-soft); flex: 1; }
   .work .go { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; }
   .work .go { margin-top: auto; padding-top: 22px; }
   .work .go svg { width: 18px; height: 18px; transition: transform .25s; }
-  .work:hover .go svg { transform: translateX(4px); }
+  .work:hover .go svg, .work:focus-within .go svg { transform: translateX(4px); }
 
   .contact { border-top: 1px solid var(--ink-soft); }
   .contact > * { display: grid; grid-template-columns: 160px 1fr auto; align-items: center; gap: 16px; padding: 22px 6px; border-bottom: 1px solid var(--rule); font-size: clamp(18px, 1.6vw, 24px); }
@@ -211,7 +228,7 @@
   /* 스크롤하면 부드럽게 나타나기 */
   .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .8s ease, transform .8s ease; }
   .js .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } .card { animation: none; } .card-inner, .flip-btn svg { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } .card { animation: none; } .card-inner, .flip-btn svg, .work-inner { transition: none; } }
 
   /* ---------- 태블릿 이하: 명함을 세로로 (이름이 칸을 넘치지 않게 1024px부터) ---------- */
   @media (max-width: 1024px) {
@@ -277,7 +294,7 @@
     <!-- 뒷면 (임시: 사이트에 이미 있는 내용으로 채움) -->
     <div class="face back" inert aria-hidden="true">
       <div class="mono monogram">JGY</div>
-      <p class="tagline">불편함을 찾아<br>서비스로 해결하는 사람</p>
+      <p class="tagline">불편함의 매듭을<br>작업으로 풀다</p>
       <p class="flow">불편함 찾기<i>→</i>설계<i>→</i>구현</p>
       <div class="skills"><span>Java</span><span>SQL</span><span>Python</span><span>바이브코딩</span></div>
     </div>
@@ -294,7 +311,7 @@
   <section class="block reveal" id="about">
     <div class="eyebrow">01 — About</div>
     <div class="two">
-      <h2><span>불편함을 찾아<br>서비스로 해결하는 사람</span></h2>
+      <h2><span>불편함의 매듭을<br>작업으로 풀다</span></h2>
       <div>
         <p class="lead">일상이나 특정 분야의 불편함을 찾아 사이트와 앱으로 해결하는 것을 목표로 합니다. AI와 함께 바이브코딩으로 아이디어를 구체화하고, 설계하고, 직접 구현합니다.</p>
         <div class="steps">
@@ -321,29 +338,63 @@
   <section class="block reveal" id="work">
     <div class="eyebrow">03 — Projects</div>
     <div class="works">
-      <a class="work" href="closet-app/">
-        <div class="meta"><span>2026.12</span><span>Three.js · RMBG-1.4 · Google Sheets</span></div>
-        <h3>온라인 옷장</h3>
-        <p>옷은 쌓이는데 뭐가 있는지 몰라 새 옷만 사게 되는 불편함을 해결합니다. 윤곽선 가이드로 옷을 찍으면 배경을 지워 저장하고, 3D 옷걸이 레일에서 내 옷장을 한눈에 넘겨 봅니다.</p>
-        <span class="go">사이트 열기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
-      </a>
-      <a class="work" href="https://camera-simulator-one.vercel.app/" target="_blank" rel="noopener">
-        <div class="meta"><span>JavaScript · Canvas</span></div>
-        <h3>카메라 시뮬레이터</h3>
-        <p>조리개·셔터·ISO·화각·화이트밸런스를 바꾸면 같은 장면이 어떻게 달라지는지 실시간으로 체험합니다. 화면을 클릭해 초점을 맞추고, 히스토그램으로 밝기를 확인할 수 있습니다.</p>
-        <span class="go">사이트 열기<span class="sr-only"> (새 탭에서 열림)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-      </a>
-      <a class="work" href="https://look-up-black.vercel.app/" target="_blank" rel="noopener">
-        <div class="meta"><span>2026.12</span><span>JavaScript · Astronomy Engine</span></div>
-        <h3>천체 이벤트 알리미</h3>
-        <p>유성우·슈퍼문·개기월식이 언제인지 일일이 찾아보기 번거로운 불편함을 해결합니다. 보기 좋은 시간과 방향을 알려주고, 구름 예보를 반영해 가까운 관측 명소를 추천합니다.</p>
-        <span class="go">사이트 열기<span class="sr-only"> (새 탭에서 열림)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-      </a>
+      <article class="work flippable">
+       <div class="work-inner">
+        <div class="work-face wfront">
+          <div class="meta"><span>2026.12</span><span>Three.js · RMBG-1.4 · Google Sheets</span></div>
+          <h3>온라인 옷장</h3>
+          <p>우리는 옷장 안에 어떤 옷이 있는지 망각하고 계속해서 새옷을 구매합니다. 이젠 옷장 앞에서 고민하지 마세요.</p>
+          <div class="actions"><a class="go" href="closet-app/">사이트 열기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><button class="more" type="button">자세히<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg></button></div>
+        </div>
+        <div class="work-face wback" inert aria-hidden="true">
+          <div class="meta"><span>2026.12</span><span>Three.js · RMBG-1.4 · Google Sheets</span></div>
+          <h3>온라인 옷장</h3>
+          <p>가지고 계신 의류의 종류에 맞게 설정된 가이드라인을 따라 찍으면 배경을 자동으로 지우고 옷장에 넣을 수 있습니다. 3D 레일에서 분류된 의류를 쉽게 찾으세요.</p>
+          <div class="actions"><a class="go" href="closet-app/">사이트 열기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><button class="more" type="button">앞면<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg></button></div>
+        </div>
+       </div>
+      </article>
+      <article class="work flippable">
+       <div class="work-inner">
+        <div class="work-face wfront">
+          <div class="meta"><span>JavaScript · Canvas</span></div>
+          <h3>카메라 시뮬레이터</h3>
+          <p>카메라를 처음 구매하셨을 때, 많은 조작계에 당황하고 뭘 어떻게 조작해야하는지 막막했던 경험을 바탕으로 제작했습니다. 어떤 조작으로 결과가 어떻게 바뀌는지 경험하고 연습해보세요.</p>
+          <div class="actions"><a class="go" href="https://camera-simulator-one.vercel.app/" target="_blank" rel="noopener">사이트 열기<span class="sr-only"> (새 탭에서 열림)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><button class="more" type="button">자세히<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg></button></div>
+        </div>
+        <div class="work-face wback" inert aria-hidden="true">
+          <div class="meta"><span>JavaScript · Canvas</span></div>
+          <h3>카메라 시뮬레이터</h3>
+          <p>3D로 구현된 공간에서 촬영모드(M,A,S), 측광, 조리개, 감도, 화각, 화이트밸런스, 셔터스피드 등을 직접 조작해 결과가 어떻게 바뀌는지 직관적으로 볼 수 있게 만들었습니다. 또한 3D 모델의 최적화 기술을 이용했습니다.</p>
+          <div class="actions"><a class="go" href="https://camera-simulator-one.vercel.app/" target="_blank" rel="noopener">사이트 열기<span class="sr-only"> (새 탭에서 열림)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><button class="more" type="button">앞면<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg></button></div>
+        </div>
+       </div>
+      </article>
+      <article class="work flippable">
+       <div class="work-inner">
+        <div class="work-face wfront">
+          <div class="meta"><span>2026.12</span><span>JavaScript · Astronomy Engine</span></div>
+          <h3>천체 이벤트 - LOOK UP</h3>
+          <p>하늘 볼 일이 점점 줄어들고 있는 요즘, 여러가지 천체 이벤트 중 가까운 시일 내에 쉽게 볼 수 있는 현상들이 언제인지, 어디서 잘 볼 수 있는지 정리해놓았습니다.</p>
+          <div class="actions"><a class="go" href="https://look-up-black.vercel.app/" target="_blank" rel="noopener">사이트 열기<span class="sr-only"> (새 탭에서 열림)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><button class="more" type="button">자세히<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg></button></div>
+        </div>
+        <div class="work-face wback" inert aria-hidden="true">
+          <div class="meta"><span>2026.12</span><span>JavaScript · Astronomy Engine</span></div>
+          <h3>천체 이벤트 - LOOK UP</h3>
+          <p>한국을 기준으로 합니다. 유성우, 슈퍼문, 개기일식 등 천문학적 장비 없이 육안으로만 봐도 보이는 이벤트를 위주로, 관측 데이터를 통해 최적의 경험을 위한 준비를 돕습니다.</p>
+          <div class="actions"><a class="go" href="https://look-up-black.vercel.app/" target="_blank" rel="noopener">사이트 열기<span class="sr-only"> (새 탭에서 열림)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><button class="more" type="button">앞면<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg></button></div>
+        </div>
+       </div>
+      </article>
       <a class="work" href="star-comic/">
-        <div class="meta"><span>2026.12</span><span>4컷 만화</span></div>
-        <h3>별의 기묘한 모험</h3>
-        <p>4컷 만화를 한 컷씩 위에서 아래로 넘겨 보는 페이지입니다.</p>
-        <span class="go">만화 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+       <div class="work-inner">
+        <div class="work-face">
+          <div class="meta"><span>2026.12</span><span>4컷 만화</span></div>
+          <h3>별의 기묘한 모험</h3>
+          <p>간단한 4컷 만화입니다.</p>
+          <span class="go">만화 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+        </div>
+       </div>
       </a>
     </div>
   </section>
@@ -396,6 +447,20 @@
     btn.addEventListener('click', flip);
     card.addEventListener('click', e => { if (!e.target.closest('a, button')) flip(); });
   })();
+
+  // 프로젝트 카드 뒤집기: '자세히/앞면' 버튼 또는 카드의 빈 곳을 누르면 뒤집힘 (링크는 그대로 이동)
+  document.querySelectorAll('.work.flippable').forEach(card => {
+    const front = card.querySelector('.wfront'), back = card.querySelector('.wback');
+    function flip() {
+      const on = !card.classList.contains('flipped');
+      card.classList.toggle('flipped', on);
+      front.inert = on; back.inert = !on;                       // 안 보이는 면은 키보드·화면낭독이 건너뜀
+      front.setAttribute('aria-hidden', on); back.setAttribute('aria-hidden', !on);
+      (on ? back : front).querySelector('.more').focus({ preventScroll: true });
+    }
+    card.querySelectorAll('.more').forEach(b => b.addEventListener('click', flip));
+    card.addEventListener('click', e => { if (!e.target.closest('a, button')) flip(); });
+  });
 
   // 스크롤해서 화면에 들어오면 섹션이 부드럽게 나타남
   const io = new IntersectionObserver(es => es.forEach(e => {
