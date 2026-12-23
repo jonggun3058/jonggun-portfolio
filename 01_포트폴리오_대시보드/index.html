@@ -102,15 +102,39 @@
 
   /* ---------- 명함 ---------- */
   .hero { min-height: calc(100vh - 80px); min-height: calc(100svh - 80px); display: grid; place-items: center; padding: clamp(32px, 8vh, 110px) calc(var(--pad) + clamp(0px, 4.5vw, 76px)); }
-  .card {
-    width: min(100%, 1360px); display: grid; grid-template-columns: 1.25fr 1px 1fr; gap: clamp(28px, 5vw, 70px);
-    padding: clamp(36px, 5vw, 80px) clamp(28px, 5.4vw, 90px);
-    background: var(--card-bg);
+  /* 명함 뒤집기: 겉틀(.card)은 원근감, 안쪽(.card-inner)이 회전, 앞·뒷면(.face)이 종이 */
+  .hero { align-content: center; gap: 18px; }
+  .card { width: min(100%, 1360px); position: relative; perspective: 2200px; animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+  .card-inner { position: relative; transform-style: preserve-3d; transition: transform 1s cubic-bezier(.3,.7,.2,1); }
+  .card.flipped .card-inner { transform: rotateY(180deg); }
+  .face {
+    background: var(--card-bg); cursor: pointer;
+    -webkit-backface-visibility: hidden; backface-visibility: hidden;
     /* 두꺼운 코튼지: 윗면 하이라이트 + 얇은 단면 + 부드러운 그림자 */
     box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 0 0 1px rgba(120,100,70,.06),
       0 2px 3px rgba(60,45,25,.10), 0 16px 32px -12px rgba(60,45,25,.28);
-    animation: rise .9s cubic-bezier(.2,.7,.2,1) both;
   }
+  .front { display: grid; grid-template-columns: 1.25fr 1px 1fr; gap: clamp(28px, 5vw, 70px); padding: clamp(36px, 5vw, 80px) clamp(28px, 5.4vw, 90px); }
+  .back {
+    position: absolute; inset: 0; transform: rotateY(180deg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    padding: clamp(28px, 4vw, 60px);
+  }
+  .card .back .monogram { font-size: clamp(56px, 6vw, 96px); }
+  .card .back .monogram::after { margin: 26px auto 24px; }
+  .back .tagline { margin: 0; font-family: var(--kr); font-weight: 600; font-size: clamp(22px, 2.2vw, 34px); line-height: 1.45; letter-spacing: -0.03em; }
+  .back .flow { margin: 18px 0 0; font-size: clamp(15px, 1.2vw, 18px); color: var(--ink-soft); letter-spacing: .04em; }
+  .back .flow i { font-style: normal; color: var(--olive); margin: 0 .6em; }
+  .back .skills { justify-content: center; margin-top: 22px; }
+  .flip-btn {
+    justify-self: center; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px;
+    background: none; border: 0; border-bottom: 1px solid var(--rule); color: var(--ink-soft);
+    font: 15px/1.4 var(--sans); letter-spacing: .06em; cursor: pointer; transition: color .2s, border-color .2s;
+  }
+  .flip-btn:hover { color: var(--ink); border-color: var(--ink-soft); }
+  .flip-btn:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
+  .flip-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .6s; }
+  .card.flipped + .flip-btn svg { transform: rotate(-180deg); }
   @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
   .card .monogram { color: var(--olive); font-size: clamp(30px, 2.6vw, 44px); line-height: 1; }
   .card .monogram::after { content: ''; display: block; width: 74px; height: 1.5px; background: var(--olive); margin: 22px 0 18px; }
@@ -187,12 +211,12 @@
   /* 스크롤하면 부드럽게 나타나기 */
   .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .8s ease, transform .8s ease; }
   .js .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } .card { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } .card { animation: none; } .card-inner, .flip-btn svg { transition: none; } }
 
   /* ---------- 태블릿 이하: 명함을 세로로 (이름이 칸을 넘치지 않게 1024px부터) ---------- */
   @media (max-width: 1024px) {
     .hero { padding-left: var(--pad); padding-right: var(--pad); }
-    .card { grid-template-columns: 1fr; }
+    .front { grid-template-columns: 1fr; }
     .card h1 { white-space: normal; font-size: clamp(52px, 13vw, 96px); }
     .card .divider { height: 1px; }
   }
@@ -231,6 +255,9 @@
 <!-- 명함 -->
 <section class="hero" id="top">
   <div class="card">
+   <div class="card-inner">
+    <!-- 앞면 -->
+    <div class="face front">
     <div class="left">
       <div class="mono monogram">JGY</div>
       <h1>Jonggun Yoon</h1>
@@ -246,7 +273,20 @@
       </nav>
       <a class="email" href="mailto:alskdjfhzxc@gmail.com">alskdjfhzxc@gmail.com</a>
     </div>
+    </div>
+    <!-- 뒷면 (임시: 사이트에 이미 있는 내용으로 채움) -->
+    <div class="face back" inert aria-hidden="true">
+      <div class="mono monogram">JGY</div>
+      <p class="tagline">불편함을 찾아<br>서비스로 해결하는 사람</p>
+      <p class="flow">불편함 찾기<i>→</i>설계<i>→</i>구현</p>
+      <div class="skills"><span>Java</span><span>SQL</span><span>Python</span><span>바이브코딩</span></div>
+    </div>
+   </div>
   </div>
+  <button class="flip-btn" type="button" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>
+    <span>명함 뒤집기</span>
+  </button>
 </section>
 
 <main>
@@ -338,6 +378,23 @@
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     // 키보드(Tab)로 헤더 메뉴에 들어오면 숨어 있던 헤더를 다시 보여 준다
     top.addEventListener('focusin', () => top.classList.remove('hide'));
+  })();
+
+  // 명함 뒤집기: 버튼 또는 명함의 빈 곳을 누르면 뒤집힘 (링크를 누를 때는 그대로 이동)
+  (function () {
+    const card = document.querySelector('.card'), btn = document.querySelector('.flip-btn');
+    const front = card.querySelector('.front'), back = card.querySelector('.back');
+    function flip() {
+      const on = !card.classList.contains('flipped');
+      card.classList.toggle('flipped', on);
+      btn.setAttribute('aria-pressed', on);
+      btn.querySelector('span').textContent = on ? '앞면 보기' : '명함 뒤집기';
+      // 보이지 않는 면은 키보드·화면 읽기 프로그램이 건너뛰게
+      front.inert = on; back.inert = !on;
+      front.setAttribute('aria-hidden', on); back.setAttribute('aria-hidden', !on);
+    }
+    btn.addEventListener('click', flip);
+    card.addEventListener('click', e => { if (!e.target.closest('a, button')) flip(); });
   })();
 
   // 스크롤해서 화면에 들어오면 섹션이 부드럽게 나타남
