@@ -7,6 +7,7 @@
   - 남은 빈칸: 카메라 카드 기간, Contact의 GitHub·블로그 주소
 - 배포 기지: `public/`에 02·03을 복사해 이 폴더에서 Firebase 배포 (순서는 `CLAUDE.md`)
 - GitHub: https://github.com/jonggun3058/jonggun-portfolio (작업실 전체)
+- **헤더 A안 시안**: 원본에만 적용, 확인 후 배포 예정 (태그 `portfolio-v1` ↔ `portfolio-v2-header-a`)
 - **다음에 할 일**
   1. 포트폴리오 빈칸 채우기 (GitHub 주소 등), 배포 전 `/deploy-check`
   2. (선택) 프로젝트 목록을 데이터(DATA)로 빼서 목록만 고치면 카드가 붙게 만들기
@@ -16,6 +17,10 @@
 
 ## 2026-12-23
 **한 일**
+- **헤더 A안 시안** (원본 `index.html`만, **배포 전** — `public/`은 그대로)
+  - 문제: 고정 헤더 위로 페이지 요철 무늬가 미끄러지고, 선 바로 아래서 글자가 잘려 보임
+  - 해결: 맨 위에서는 투명(페이지와 한 몸) → 내려 읽으면 위로 숨김 → 위로 올리면 자기 질감을 가진 종이 띠 + 그림자로 다시 나타남
+  - git 태그: 적용 전 `portfolio-v1`, 적용 후 `portfolio-v2-header-a` (되돌리기: `git checkout portfolio-v1 -- 01_포트폴리오_대시보드/index.html`)
 - **작업실 정리**: 강사님 예시 구조를 바탕으로 프로젝트별 폴더로 재구성 (인터뷰로 내용 채움)
   - 맨 위: `CLAUDE.md`(공통 원본), `AGENTS.md`·`GEMINI.md`(연결), `INDEX.md`(지도), `참고/`(나에대해·도구메뉴·환경)
   - `01_포트폴리오_대시보드/`(포트폴리오 + 배포 기지), `02_온라인_옷장/`(← closet-app), `03_별의_기묘한_모험/`(← star-comic)
