@@ -12,3 +12,4 @@
 # 백업 파일 (git이 기록을 대신함)
 index.old.html
 index.backup-*.html
+_백업/
