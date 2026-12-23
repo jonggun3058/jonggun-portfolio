@@ -4,7 +4,7 @@
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "headers": [
       {
-        "regex": "/$",
+        "regex": "^/(.*/)?$",
         "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
       },
       {
