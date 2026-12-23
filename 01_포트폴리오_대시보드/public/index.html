@@ -2,12 +2,23 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add('js');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jonggun Yoon | Personal Portfolio</title>
 <meta name="description" content="불편함을 찾아 사이트와 앱으로 해결하는 윤종건의 포트폴리오">
+<!-- 링크 미리보기 (카카오톡·문자·SNS): 명함 한 장 이미지 -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonggun-portfolio-1218.web.app/">
+<meta property="og:title" content="Jonggun Yoon | Personal Portfolio">
+<meta property="og:description" content="불편함을 찾아 사이트와 앱으로 해결하는 윤종건의 포트폴리오">
+<meta property="og:image" content="https://jonggun-portfolio-1218.web.app/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jonggun Yoon 명함">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Figtree:wght@400&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" crossorigin>
 <style>
   :root {
@@ -19,11 +30,16 @@
     --rule: #b9b1a4;            /* 가는 선 */
     --olive: #4b4a23;           /* 모노그램 색 */
     --hover: #e4e0cf;           /* 메뉴 강조 */
-    /* 고급 세리프: 제목 Cormorant, 본문 EB Garamond, 한글 Noto Serif KR(명조) */
+    /* 글꼴: 이름·JGY·영문 제목은 Cormorant(세리프), 한글 제목은 Noto Serif KR(명조), 메뉴·본문은 Figtree + Pretendard(고딕) */
     --serif: 'Cormorant Garamond', 'Noto Serif KR', serif;
     --sans: 'Figtree', 'Pretendard', -apple-system, sans-serif;   /* 고딕체 */
     --kr: 'Noto Serif KR', serif;
     --pad: clamp(20px, 5vw, 80px);
+    --h3-s: 22px;               /* 작은 제목 (강점·단계) */
+    --h3-l: 26px;               /* 큰 제목 (프로젝트 카드) */
+    --shadow-edge: 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 1px rgba(120,100,70,.08);
+    --shadow-card: var(--shadow-edge), 0 1px 1px rgba(60,45,25,.08), 0 12px 28px -14px rgba(60,45,25,.3);
+    --shadow-lift: var(--shadow-edge), 0 2px 4px rgba(60,45,25,.06), 0 20px 36px -14px rgba(60,45,25,.36);
     /* 종이 질감 ① 고운 입자 */
     --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     /* ② 은은한 얼룩(면지의 고르지 않은 두께감) */
@@ -54,6 +70,11 @@
   h1, h2, .mono { text-shadow: var(--press); }
   a { color: inherit; text-decoration: none; }
   ::selection { background: var(--hover); }
+  /* 키보드로 이동할 때 지금 위치가 보이도록 올리브색 테두리 */
+  a:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* 화살표 아이콘 공통 */
+  .menu a svg, .work .go svg, .contact svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
   /* ---------- 상단 ---------- */
   /* 헤더 A안: 맨 위에서는 페이지와 한 몸(투명) → 내려 읽으면 위로 숨고 → 위로 올리면 종이 띠로 다시 내려옴
@@ -103,12 +124,12 @@
     font-family: var(--sans); font-weight: 400; letter-spacing: .01em;
     font-size: clamp(26px, 2.3vw, 38px); border-bottom: 1px solid var(--rule); transition: background .25s, padding .25s;
   }
-  .menu a svg { width: .9em; height: .9em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
-  .menu a:hover, .menu a:focus-visible, .menu:not(:hover) a:first-child { background: var(--hover); outline: none; }
+  .menu a svg { width: .9em; height: .9em; transition: transform .25s; }
+  .menu a:hover, .menu a:focus-visible, .menu:not(:hover):not(:focus-within) a:first-child { background: var(--hover); }
+  .menu a:focus-visible { outline-offset: -2px; }
   .menu a:hover svg { transform: translateX(5px); }
   .card .email { margin-top: clamp(28px, 5vw, 70px); padding-left: .55em; font-size: clamp(17px, 1.4vw, 23px); letter-spacing: .14em; }
   .card .email:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .scroll-hint { margin-top: 28px; font-size: 13px; letter-spacing: .2em; color: var(--muted); text-transform: uppercase; }
 
   /* ---------- 아래 섹션 (한국어 내용) ---------- */
   main { width: min(100% - 2 * var(--pad), 1200px); margin: 0 auto; }
@@ -125,7 +146,7 @@
   .steps div { padding: 22px 22px 6px 0; }
   .steps div + div { padding-left: 22px; border-left: 1px solid var(--rule); }
   .num { font-family: var(--serif); font-size: 22px; color: var(--olive); }
-  .steps b { display: block; font-size: 20px; font-weight: 600; margin: 4px 0 2px; }
+  .steps b { display: block; font-size: var(--h3-s); font-weight: 600; margin: 4px 0 2px; }
   .steps small, .tag { font-size: 15px; color: var(--muted); }
   .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
   .skills span { border: 1px solid var(--rule); padding: 3px 14px; font-size: 14px; color: var(--ink-soft); }
@@ -133,49 +154,53 @@
   .three { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink-soft); }
   .three article { padding: 28px 28px 30px 0; }
   .three article + article { padding-left: 28px; border-left: 1px solid var(--rule); }
-  .three h3 { font-size: 22px; font-weight: 600; margin: 8px 0 8px; }
+  .three h3 { font-size: var(--h3-s); font-weight: 600; margin: 8px 0 8px; }
   .three p { margin: 0 0 18px; color: var(--ink-soft); }
 
   /* 프로젝트: 작은 종이 카드 */
   .works { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: clamp(18px, 2.4vw, 32px); }
   .work {
     display: flex; flex-direction: column; background: var(--card-bg); padding: 30px 30px 26px;
-    box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 1px rgba(120,100,70,.08), 0 1px 1px rgba(60,45,25,.08), 0 12px 28px -14px rgba(60,45,25,.3);
+    box-shadow: var(--shadow-card);
     transition: transform .3s, box-shadow .3s;
   }
-  .work:hover { transform: translateY(-4px); box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 1px rgba(120,100,70,.08), 0 2px 4px rgba(60,45,25,.06), 0 20px 36px -14px rgba(60,45,25,.36); }
+  .work:hover, .work:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
   .work .meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; color: var(--muted); letter-spacing: .04em; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
-  .work h3 { font-size: 26px; font-weight: 600; margin: 20px 0 10px; letter-spacing: -0.02em; }
+  .work h3 { font-size: var(--h3-l); font-weight: 600; margin: 20px 0 10px; letter-spacing: -0.02em; }
   .work p { margin: 0; color: var(--ink-soft); flex: 1; }
-  .work .go { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; font-size: 16px; }
-  .work .go svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
+  .work .go { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; }
+  .work .go { margin-top: auto; padding-top: 22px; }
+  .work .go svg { width: 18px; height: 18px; transition: transform .25s; }
   .work:hover .go svg { transform: translateX(4px); }
-  .work.next { background: none; box-shadow: none; border: 1px dashed var(--rule); align-items: center; justify-content: center; text-align: center; min-height: 260px; color: var(--muted); }
-  .work.next:hover { transform: none; }
-  .tbd { color: var(--muted); font-style: italic; }
 
   .contact { border-top: 1px solid var(--ink-soft); }
   .contact > * { display: grid; grid-template-columns: 160px 1fr auto; align-items: center; gap: 16px; padding: 22px 6px; border-bottom: 1px solid var(--rule); font-size: clamp(18px, 1.6vw, 24px); }
   .contact .k { font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
   .contact a { transition: background .25s; }
   .contact a:hover { background: var(--hover); }
-  .contact svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .contact svg { width: 22px; height: 22px; }
 
   /* ---------- 하단 ---------- */
   footer { margin: clamp(80px, 12vw, 160px) var(--pad) 0; padding: 14px 0 26px; border-top: 1px solid var(--ink-soft); display: flex; justify-content: space-between; align-items: center; font-size: 15px; color: var(--ink-soft); }
   footer .mono { font-size: 24px; color: var(--ink); }
 
   /* 스크롤하면 부드럽게 나타나기 */
-  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .8s ease, transform .8s ease; }
-  .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .card { animation: none; } }
+  .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .8s ease, transform .8s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } .card { animation: none; } }
 
-  /* ---------- 좁은 화면: 명함을 세로로 ---------- */
-  @media (max-width: 860px) {
+  /* ---------- 태블릿 이하: 명함을 세로로 (이름이 칸을 넘치지 않게 1024px부터) ---------- */
+  @media (max-width: 1024px) {
     .hero { padding-left: var(--pad); padding-right: var(--pad); }
     .card { grid-template-columns: 1fr; }
     .card h1 { white-space: normal; font-size: clamp(52px, 13vw, 96px); }
     .card .divider { height: 1px; }
+  }
+  /* ---------- 좁은 화면 ---------- */
+  @media (max-width: 860px) {
+    /* 11: 휴대폰에서는 무거운 요철 무늬를 끄고 고운 입자·얼룩 질감만 남긴다 */
+    body::after { display: none; }
+    body { background-attachment: scroll; }
     .two, .steps, .three { grid-template-columns: 1fr; }
     .steps div + div, .three article + article { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
     .three article { padding-right: 0; }
@@ -197,7 +222,7 @@
   <div class="line">
     <nav>
       <a href="#about">About</a> <span class="sep">/</span>
-      <a href="#work">Work</a> <span class="sep">/</span>
+      <a href="#work">Projects</a> <span class="sep">/</span>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -215,9 +240,9 @@
     <div class="divider" aria-hidden="true"></div>
     <div class="right">
       <nav class="menu">
-        <a href="#about">About<svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-        <a href="#work">Projects<svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-        <a href="#contact">Contact<svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a href="#about">About<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a href="#work">Projects<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a href="#contact">Contact<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
       </nav>
       <a class="email" href="mailto:alskdjfhzxc@gmail.com">alskdjfhzxc@gmail.com</a>
     </div>
@@ -260,28 +285,26 @@
         <div class="meta"><span>2026.12</span><span>Three.js · RMBG-1.4 · Google Sheets</span></div>
         <h3>온라인 옷장</h3>
         <p>옷은 쌓이는데 뭐가 있는지 몰라 새 옷만 사게 되는 불편함을 해결합니다. 윤곽선 가이드로 옷을 찍으면 배경을 지워 저장하고, 3D 옷걸이 레일에서 내 옷장을 한눈에 넘겨 봅니다.</p>
-        <span class="go">사이트 열기<svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+        <span class="go">사이트 열기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="work" href="https://camera-simulator-one.vercel.app/" target="_blank" rel="noopener">
-        <div class="meta"><span class="tbd">기간 미정</span><span>JavaScript · Canvas</span></div>
+        <div class="meta"><span>JavaScript · Canvas</span></div>
         <h3>카메라 시뮬레이터</h3>
         <p>조리개·셔터·ISO·화각·화이트밸런스를 바꾸면 같은 장면이 어떻게 달라지는지 실시간으로 체험합니다. 화면을 클릭해 초점을 맞추고, 히스토그램으로 밝기를 확인할 수 있습니다.</p>
-        <span class="go">사이트 열기<svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+        <span class="go">사이트 열기<span class="sr-only"> (새 탭에서 열림)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
       </a>
       <a class="work" href="https://look-up-black.vercel.app/" target="_blank" rel="noopener">
         <div class="meta"><span>2026.12</span><span>JavaScript · Astronomy Engine</span></div>
         <h3>천체 이벤트 알리미</h3>
         <p>유성우·슈퍼문·개기월식이 언제인지 일일이 찾아보기 번거로운 불편함을 해결합니다. 보기 좋은 시간과 방향을 알려주고, 구름 예보를 반영해 가까운 관측 명소를 추천합니다.</p>
-        <span class="go">사이트 열기<svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+        <span class="go">사이트 열기<span class="sr-only"> (새 탭에서 열림)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
       </a>
       <a class="work" href="star-comic/">
         <div class="meta"><span>2026.12</span><span>4컷 만화</span></div>
         <h3>별의 기묘한 모험</h3>
-        <span class="go" style="margin-top:auto">만화 보기<svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+        <p>4컷 만화를 한 컷씩 위에서 아래로 넘겨 보는 페이지입니다.</p>
+        <span class="go">만화 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
       </a>
-      <div class="work next">
-        <div><span class="num">+</span><h3 style="margin:6px 0 4px;font-size:22px">다음 프로젝트</h3><p>진행 예정인 프로젝트가 이곳에 추가됩니다.</p></div>
-      </div>
     </div>
   </section>
 
@@ -289,9 +312,7 @@
   <section class="block reveal" id="contact">
     <div class="eyebrow">04 — Contact</div>
     <div class="contact">
-      <a href="mailto:alskdjfhzxc@gmail.com"><span class="k">Email</span><span>alskdjfhzxc@gmail.com</span><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-      <div><span class="k">GitHub</span><span class="tbd">준비 중</span><span></span></div>
-      <div><span class="k">Blog · etc.</span><span class="tbd">준비 중</span><span></span></div>
+      <a href="mailto:alskdjfhzxc@gmail.com"><span class="k">Email</span><span>alskdjfhzxc@gmail.com</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
     </div>
   </section>
 </main>
