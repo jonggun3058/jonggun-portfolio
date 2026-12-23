@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Figtree:wght@400&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Figtree:wght@400&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" crossorigin>
 <style>
   :root {
@@ -49,6 +49,8 @@
     --emboss: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='2' seed='3' stitchTiles='stitch' result='a'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03' numOctaves='3' seed='8' stitchTiles='stitch' result='b'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='2' seed='4' stitchTiles='stitch' result='c'/%3E%3CfeComposite in='a' in2='b' operator='arithmetic' k1='0' k2='.6' k3='.45' k4='0' result='ab'/%3E%3CfeComposite in='ab' in2='c' operator='arithmetic' k1='0' k2='1' k3='.35' k4='0'/%3E%3CfeDiffuseLighting surfaceScale='2.2' diffuseConstant='1' lighting-color='%23939393'%3E%3CfeDistantLight azimuth='225' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23f%29'/%3E%3C/svg%3E");
     /* 레터프레스: 종이에 눌러 찍힌 듯한 빛 */
     --press: 0 1px 0 rgba(255, 255, 255, .65), 0 -0.5px 0 rgba(60, 45, 25, .12);
+    /* 음각: 글자 윗변은 살짝 어둡게(파인 그림자), 아랫변은 밝게(빛 반사) */
+    --deboss: 0 1px 0 rgba(255, 255, 255, .9), 0 -1px 0 rgba(60, 45, 25, .3);
     /* 얼룩은 반복하지 않고 한 장으로 덮어서 이음새가 안 보이게 */
     --paper-bg: var(--grain), var(--mottle) center / cover no-repeat, var(--paper);
     --card-bg: var(--grain), var(--mottle) center / cover no-repeat, var(--card);
@@ -184,7 +186,9 @@
   /* 프로젝트: 작은 종이 카드 */
   .works { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: clamp(18px, 2.4vw, 32px); }
   /* 프로젝트 카드: 앞면·뒷면을 같은 칸에 겹쳐 놓고(grid) 더 높은 쪽에 높이를 맞춘다 */
-  .work { display: block; perspective: 1600px; transition: transform .3s; }
+  /* 프로젝트 카드의 모든 글자: 명조체 + 음각 */
+  .work { display: block; perspective: 1600px; transition: transform .3s; font-family: var(--kr); }
+  .work-face { text-shadow: var(--deboss); }
   .work:hover, .work:focus-within { transform: translateY(-4px); }
   .work-inner { display: grid; height: 100%; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.3,.7,.2,1); }
   .work.flipped .work-inner { transform: rotateY(180deg); }
@@ -201,12 +205,13 @@
   .work .actions .go:hover { text-decoration: underline; text-underline-offset: 4px; }
   .work .more {
     display: inline-flex; align-items: center; gap: 6px; padding: 2px 0; background: none; border: 0; border-bottom: 1px solid var(--rule);
-    color: var(--ink-soft); font: 14px/1.5 var(--sans); letter-spacing: .04em; cursor: pointer; transition: color .2s, border-color .2s;
+    color: var(--ink-soft); font: 14px/1.5 var(--kr); letter-spacing: .04em; cursor: pointer; transition: color .2s, border-color .2s;
+    text-shadow: inherit;   /* 버튼은 기본값이 '그림자 없음'이라 따로 이어받게 */
   }
   .work .more:hover { color: var(--ink); border-color: var(--ink-soft); }
   .work .more:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
   .work .more svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .work .meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; color: var(--muted); letter-spacing: .04em; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+  .work .meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); letter-spacing: .01em; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
   .work h3 { font-size: var(--h3-l); font-weight: 600; margin: 20px 0 10px; letter-spacing: -0.02em; }
   .work p { margin: 0; color: var(--ink-soft); flex: 1; }
   .work .go { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; }
