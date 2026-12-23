@@ -27,6 +27,7 @@
   #list img { width:42px; height:42px; }
   #list li.done { color:#2f7d4f; font-weight:700; }
   #list li.done img { opacity:.25; }
+  #list li.hard img { border-radius:8px; outline:2px dashed var(--accent); outline-offset:-1px; }
   #tools { display:flex; gap:8px; }
   button { font:inherit; font-size:15px; min-height:44px; padding:0 14px; border:0; border-radius:6px; background:var(--ink); color:var(--cream); cursor:pointer; white-space:nowrap; }
   button:disabled { opacity:.4; cursor:default; }
@@ -34,12 +35,22 @@
   .miss { position:fixed; width:26px; height:26px; margin:-13px; border:2px solid var(--cream); border-radius:50%;
     pointer-events:none; animation:miss .4s ease-out forwards; }
   @keyframes miss { from { transform:scale(.3); opacity:.9; } to { transform:scale(1.3); opacity:0; } }
+  @media (max-width:1180px) {
+    #tray.many { flex-direction:column; gap:8px; }
+    #list.many { grid-template-columns:repeat(8,58px); }
+  }
   @media (max-width:900px) {
-    #stages { position:static; flex-direction:row; justify-content:center; gap:4px; margin-bottom:8px; }
+    #stages { position:static; flex-flow:row wrap; justify-content:center; gap:4px; margin-bottom:8px; }
     #stages button { flex-direction:column; align-items:center; gap:0; padding:4px 8px; font-size:13px; }
     #tray { flex-direction:column; gap:8px; padding-inline:8px; }
     #list { grid-template-columns:repeat(6,1fr); width:100%; max-width:480px; }
+    #list.many { grid-template-columns:repeat(8,1fr); }
+    #list.many li { font-size:10px; }
     #list img { width:34px; height:34px; }
+  }
+  @media (max-width:480px) {
+    #stages { display:grid; grid-template-columns:1fr 1fr; width:fit-content; margin-inline:auto; }
+    #msg { font-size:15px; padding-inline:10px; }
   }
 </style>
 <script type="importmap">

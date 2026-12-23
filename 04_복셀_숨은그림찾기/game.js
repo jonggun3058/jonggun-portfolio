@@ -5,9 +5,10 @@ import { toMesh, voxelMaterial } from './voxel.js';
 import green from './greenhouse.js';
 import shop from './shop.js';
 import attic from './attic.js';
+import harbor from './harbor.js';
 import { itemsOf } from './items.js';
 
-const STAGES = [green, shop, attic];
+const STAGES = [green, shop, attic, harbor];
 const FAR = 600, CENTER = new THREE.Vector3(0, 29, 0);
 const rad = THREE.MathUtils.degToRad;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,10 +28,8 @@ const scene = new THREE.Scene();
 const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, FAR * 2);
 const hemi = new THREE.HemisphereLight('#fff4e2', '#7d6f6a', 2.1);
 const sun = new THREE.DirectionalLight('#ffe0ae', 2.3);
-sun.position.set(-70, 190, 80);
 sun.castShadow = true;
 sun.shadow.mapSize.setScalar(Math.min(4096, renderer.capabilities.maxTextureSize));
-Object.assign(sun.shadow.camera, { left: -150, right: 150, top: 150, bottom: -150, near: 1, far: 420 });
 sun.shadow.normalBias = 0.5;
 scene.add(hemi, sun);
 
@@ -68,6 +67,13 @@ function loadStage(def) {
   scene.background = new THREE.Color(def.bg);
   hemi.color.set(def.light.sky); hemi.groundColor.set(def.light.ground);
   sun.color.set(def.light.sun); sun.intensity = def.light.power;
+  const reach = Math.max(1, (def.nx + def.nz) / 368), r = 150 * reach;                 // 방이 넓을수록 그림자 범위도 넓게
+  sun.position.set(-70, 190, 80).multiplyScalar(reach);
+  Object.assign(sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 1, far: 420 * reach });
+  sun.shadow.camera.updateProjectionMatrix();
+  controls.maxZoom = 8 * reach;
+  $('list').classList.toggle('many', items.length > 12);
+  $('tray').classList.toggle('many', items.length > 12);
   $('list').replaceChildren(...items.map(i => i.li));
   $('list').style.setProperty('--n', items.length);
   restart();
@@ -171,7 +177,8 @@ function restart() {
   camera.zoom = 1; camera.updateProjectionMatrix();
   look(...stageNow.start);
   renderer.shadowMap.needsUpdate = true;
-  say(`방을 돌려보며 숨은 물건 ${items.length}개를 찾아보세요`);
+  const hard = items.filter(i => i.hard).length;
+  say(hard ? `물건 ${items.length}개를 찾아보세요. 점선 ${hard}개는 꼭꼭 숨었어요` : `방을 돌려보며 숨은 물건 ${items.length}개를 찾아보세요`);
 }
 // 힌트: 그 물건이 가장 잘 보이는 각도로 돌리고, 그 자리로 다가간다
 const HINT_ZOOM = 3;
@@ -181,7 +188,7 @@ function hint() {
   hints++;
   const o = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
   const from = THREE.MathUtils.radToDeg(o.theta), turn = ((it.view[0] - from) % 360 + 540) % 360 - 180;
-  tour = { t0: performance.now(), from, turn, p0: o.phi, p1: it.view[1], z0: camera.zoom, z1: HINT_ZOOM, target: controls.target.clone(), to: it.home.clone().add(room.position) };
+  tour = { t0: performance.now(), from, turn, p0: o.phi, p1: it.view[1], z0: camera.zoom, z1: HINT_ZOOM * Math.max(1, (stageNow.nx + stageNow.nz) / 368), target: controls.target.clone(), to: it.home.clone().add(room.position) };
   say(`이 화면 안에 ${it.name}${josa(it.name)} 있어요`);
 }
 const josa = w => (w.charCodeAt(w.length - 1) - 0xac00) % 28 ? '이' : '가';
@@ -224,6 +231,7 @@ function makeIcons(list) {
     s.remove(copy);
     const img = new Image(); img.src = r.domElement.toDataURL(); img.alt = '';
     it.li = document.createElement('li');
+    if (it.hard) { it.li.className = 'hard'; it.li.title = '꼭꼭 숨은 물건'; }
     it.li.append(img, document.createElement('span'));
   }
   m.dispose(); r.dispose(); r.forceContextLoss();

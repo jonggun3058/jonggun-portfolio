@@ -1,8 +1,10 @@
 // 숨길 자리 계산기 (컴퓨터에서만 쓰는 도구, 배포하지 않음)
-//   node 자리찾기.mjs 점검 green|shop|attic         지금 자리가 겹치는지, 얼마나 보이는지, 가장 잘 보이는 각도
+//   node 자리찾기.mjs 점검 green|shop|attic|harbor       지금 자리가 겹치는지, 얼마나 보이는지, 가장 잘 보이는 각도
 //   node 자리찾기.mjs 가구 green                     가구끼리 겹친 곳 (방 파일의 줄 번호로 알려 준다)
 //   node 자리찾기.mjs 후보 green rabbit 0.2 0.4 토끼.json   물건 하나의 후보 자리 (보이는 각도 비율의 최소·최대)
 //   node 자리찾기.mjs 고르기 green *.json                    후보들 중 서로 멀리 떨어진 조합 고르기
+//   node 자리찾기.mjs 구석 harbor chest x1,x2,y1,y2,z1,z2     상자 안에서 가장 덜 보이는 자리
+//   node 자리찾기.mjs 비키기 harbor 물건,물건… 12     겹치지 않는 가장 가까운 자리 (받침이 있는 물건만)
 //   node 자리찾기.mjs 근처 shop 물건,물건…           지금 자리 가까이에서 더 잘 보이는 자리
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 const src = path.resolve(import.meta.dirname, '..'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'voxel-'));
@@ -10,10 +12,10 @@ fs.mkdirSync(tmp + '/node_modules/three', { recursive: true });
 fs.writeFileSync(tmp + '/package.json', '{"type":"module"}');
 fs.writeFileSync(tmp + '/node_modules/three/package.json', '{"type":"module","main":"index.js"}');
 fs.writeFileSync(tmp + '/node_modules/three/index.js', 'export class Color{}');
-for (const f of ['voxel', 'props', 'items', 'greenhouse', 'shop', 'attic']) fs.copyFileSync(`${src}/${f}.js`, `${tmp}/${f}.js`);
+for (const f of ['voxel', 'props', 'items', 'greenhouse', 'shop', 'attic', 'harbor']) fs.copyFileSync(`${src}/${f}.js`, `${tmp}/${f}.js`);
 globalThis.document = { createElement: () => ({ getContext: () => ({ fillText() {}, getImageData: () => ({ data: new Uint8Array(90 * 14 * 4) }) }) }) };
 const [, , mode, stage, ...rest] = process.argv;
-const def = (await import(`${tmp}/${{ green: 'greenhouse', shop: 'shop', attic: 'attic' }[stage]}.js`)).default;
+const def = (await import(`${tmp}/${{ green: 'greenhouse', shop: 'shop', attic: 'attic', harbor: 'harbor' }[stage]}.js`)).default;
 const { itemsOf, shapeOf } = await import(`${tmp}/items.js`);
 const { Grid } = await import(`${tmp}/voxel.js`);
 fs.rmSync(tmp, { recursive: true });
@@ -21,11 +23,12 @@ fs.rmSync(tmp, { recursive: true });
 // 가구 겹침 검사: 한 번에 놓은 덩어리마다 번호를 매겨, 이미 다른 덩어리가 있는 칸에 또 놓으면 기록한다
 const overlaps = new Map();
 if (mode === '가구') {
-  const owner = new Map(), lines = []; let op = 0, depth = 0;
-  const big = g => g.nx === def.nx && g.nz === def.nz && g.ny > 60, file = { green: 'greenhouse', shop: 'shop', attic: 'attic' }[stage];
+  const owner = new Map(), lines = [], stamps = []; let op = 0, depth = 0;
+  const big = g => g.nx === def.nx && g.nz === def.nz && g.ny > 60, file = { green: 'greenhouse', shop: 'shop', attic: 'attic', harbor: 'harbor' }[stage];
+  const code = fs.readFileSync(`${src}/${file}.js`, 'utf8').split('\n'), helper = n => /=> (g\.stamp|put)\(p,/.test(code[n - 1]);   // 놓기 도우미가 아니라 실제로 부른 줄
   for (const f of ['stamp', 'box', 'cyl', 'ball', 'set']) { const old = Grid.prototype[f]; Grid.prototype[f] = function (...a) {
     if (!big(this)) return old.apply(this, a);
-    if (!depth++) { op++; lines[op] = [...new Error().stack.matchAll(new RegExp(file + '\\.js:(\\d+):(\\d+)', 'g'))].map(m => m[1] + ':' + m[2])[f === 'stamp' ? 1 : 0] || '?'; }
+    if (!depth++) { op++; stamps[op] = f === 'stamp'; const w = [...new Error().stack.matchAll(new RegExp(file + '\\.js:(\\d+):(\\d+)', 'g'))]; lines[op] = (w.find(m => !helper(+m[1])) || w[0])?.slice(1).join(':') || '?'; if (f === 'stamp') lines[op] += `(${a.slice(1, 4)})`; }
     try { return old.apply(this, a); } finally { depth--; } }; }
   const setId = Grid.prototype.setId; Grid.prototype.setId = function (x, y, z, id) {
     if (big(this) && y >= 2) { const k = x + y * 1000 + z * 1e6, was = owner.get(k); if (was && id && was !== op && lines[was].split(':')[0] !== lines[op].split(':')[0] || was && id && was !== op && lines[was] !== lines[op]) { const p = lines[was] + ' ↔ ' + lines[op], o = overlaps.get(p) || { n: 0, at: [x, y, z] }; o.n++; overlaps.set(p, o); } id ? owner.set(k, op) : owner.delete(k); }
@@ -121,9 +124,22 @@ if (mode === '근처') for (const id of names(rest[0])) {
   const c = candidates(id, [x - R, x + R + 12, Math.max(2, y - 6), y + 8, z - R, z + R + 12], 1, .06, .22).map(k => ({ ...k, b: best(shape(id, k.rot), k.at, id) })).filter(k => k.b.pct > .8).sort((a, b) => b.b.score - a.b.score);
   console.log(id, c.length); if (c[0]) console.log(line(id, c[0].rot, c[0].at));
 }
+if (mode === '구석') {                                             // 정해 준 상자 안에서 가장 덜 보이는 자리
+  const [id, box, lo = .03, hi = .3] = rest, c = candidates(id, names(box).map(Number), 1, +lo, +hi).map(k => ({ ...k, b: best(shape(id, k.rot), k.at, id) })).filter(k => k.b?.pct >= .8).sort((a, b) => a.r - b.r);
+  console.log(id, box, c.length); for (const k of c.slice(0, 2)) console.log(line(id, k.rot, k.at));
+}
+if (mode === '비키기') for (const id of names(rest[0])) {             // 겹치지 않는 가장 가까운 자리 (옆으로 한 칸 여유)
+  const it = itemsOf(stage).find(i => i.id === id), sh = shape(id, it.rot), R = +(rest[1] || 12), out = [];
+  for (let dy = -3; dy <= 3; dy++) for (let dz = -R; dz <= R; dz++) for (let dx = -R; dx <= R; dx++) {
+    const at = [it.at[0] + dx, it.at[1] + dy, it.at[2] + dz];
+    if (held(sh, at) < .9 || clash(sh, at) || sh.cells.some(([x, y, z]) => y && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, c]) => solid(at[0] + x + a, at[1] + y, at[2] + z + c)))) continue;
+    out.push({ at, d: Math.hypot(dx, dy, dz) });
+  }
+  out.sort((a, b) => a.d - b.d); console.log(id, out.length); for (const o of out.slice(0, 3)) console.log(line(id, it.rot, o.at));
+}
 if (mode === '후보') {                                             // 물건 하나의 후보 자리를 파일로
-  const [id, lo, hi, out] = rest; let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const wide = nx > 250, all = candidates(id, [5, nx - 5, wide ? 5 : 2, 42, 5, nz - 5], wide ? 4 : 2, +lo, +hi), total = all.length, pick = [];
+  const [id, lo, hi, out, step] = rest; let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const wide = nx > 250, all = candidates(id, [5, nx - 5, wide ? 5 : 2, 42, 5, nz - 5], +step || (wide ? 4 : 2), +lo, +hi), total = all.length, pick = [];
   const zone = {};                                                // 구역(30칸)·높이별로 돌아가며 뽑아 한곳에 쏠리지 않게
   for (const c of all) (zone[[c.at[0] / 30 | 0, c.at[2] / 30 | 0, c.at[1] > 2]] ||= []).push(c);
   const zs = Object.values(zone), order = [];

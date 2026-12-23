@@ -11,7 +11,7 @@ const LEAF = ['#4d8a45', '#5fa04f', '#3f7440'], PETAL = ['#e2567a', '#f2b33d', '
 const POT = ['#c4683f', '#b5583a', '#d8cbb3', '#5f8b96', '#d99a5b'];
 const pot = (g, x, z, s, h, c = R.pick(POT)) => g.cyl(x, 0, z, s, h, (i, j) => j >= h - 2 ? '#e0a27a' : c).cyl(x + 1, h - 1, z + 1, s - 2, 1, '#5d4330');
 
-const plants = {
+export const plants = {
   tulip: () => { const c = R.pick(PETAL); return make(8, 17, 8, g => { pot(g, 0, 0, 8, 6); for (const [x, z] of [[1, 1], [5, 2], [2, 5], [5, 5]]) { const h = R.int(4, 7); g.box(x, 6, z, 1, h, 1, LEAF[0]).box(x, 6, z + 1, 1, 3, 1, LEAF[1]).box(x - (x > 1 ? 1 : 0), 6 + h, z, 2, 3, 2, c); } }); },
   bush: () => { const c = R.pick(PETAL); return make(12, 17, 12, g => { pot(g, 2, 2, 8, 6); g.ball(0, 6, 0, 12, (i, j, k) => (i * 7 + j * 5 + k * 3) % 9 < 2 ? c : LEAF[(i + k) % 2], 11); }); },
   cactus: () => make(12, 19, 8, g => { pot(g, 2, 0, 8, 6); g.box(4, 6, 2, 4, 12, 4, (i, j, k) => (i + k) % 3 ? '#4f8f5a' : '#6fae6c').box(1, 10, 3, 3, 2, 2, '#4f8f5a').box(1, 12, 3, 2, 4, 2, '#4f8f5a').box(8, 8, 3, 3, 2, 2, '#4f8f5a').box(9, 10, 3, 2, 4, 2, '#4f8f5a').box(5, 18, 3, 2, 1, 2, '#ee6f9a'); }),
@@ -36,7 +36,7 @@ function row(g, kinds, x, y, z, len, along = 'x', gap = 1) {              // 화
     p += n + gap;
   }
 }
-const tree = (h, s) => make(s, h, s, g => {
+export const tree = (h, s) => make(s, h, s, g => {
   const m = s >> 1;
   pot(g, m - 8, m - 8, 16, 11, '#d8cbb3'); g.box(m - 1, 10, m - 1, 3, h - 22, 3, '#7a5638');
   for (let n = 0; n < 11; n++) { const q = R.int(9, 13); g.ball(R.int(0, s - q), R.int(h - 30, h - q), R.int(0, s - q), q, (i, j, k) => (i * 3 + j * 7 + k * 5) % 23 === 0 ? '#f2b33d' : LEAF[(n + (i + j) % 2) % 3]); }
@@ -92,7 +92,7 @@ function build() {
   const can = c => make(17, 14, 8, q => q.cyl(4, 0, 0, 8, 9, (i, j) => j === 7 ? CREAM : c).box(12, 3, 3, 1, 2, 2, c).box(13, 4, 3, 1, 3, 2, c).box(14, 6, 3, 1, 3, 2, c).box(15, 8, 2, 2, 2, 4, c).box(0, 2, 3, 1, 7, 2, c).box(1, 1, 3, 3, 1, 2, c).box(1, 9, 3, 6, 1, 2, c));
   put(can('#5f8fb5'), 92, F, 116); put(can('#e2a04a'), 30, F, 66, 0);
   // 바닥의 화분들
-  [['sunflower', 28, 32], ['sunflower', 31, 45], ['leafy', 104, 36], ['fern', 40, 30], ['sunflower', 88, 34], ['fern', 92, 96 + 3], ['cactus', 62, 34], ['bush', 34, 110 - 34], ['leafy', 12, 126], ['tulip', 50, 44], ['tulip', 128, 44], ['bush', 124, 50 + 4], ['lavender', 128, 72], ['sunflower', 120, 70]]
+  [['sunflower', 28, 32], ['sunflower', 31, 45], ['leafy', 104, 36], ['fern', 40, 30], ['sunflower', 88, 34], ['fern', 92, 96 + 3], ['cactus', 62, 34], ['bush', 34, 110 - 34], ['leafy', 12, 126], ['tulip', 50, 44], ['tulip', 128, 44], ['bush', 124, 50 + 4], ['lavender', 133, 72], ['sunflower', 120, 70]]
     .forEach(([k, x, z]) => put(plants[k](), x, F, z));
   // 빈 화분 탑
   for (const [x, z, n] of [[26, 108, 4], [106, 60, 3]]) for (let i = 0; i < n; i++) g.cyl(x, F + i * 4, z, 8, 3, '#c4683f').cyl(x - 1, F + i * 4 + 3, z - 1, 10, 1, '#d98a60');
