@@ -6,9 +6,10 @@ import green from './greenhouse.js';
 import shop from './shop.js';
 import attic from './attic.js';
 import harbor from './harbor.js';
+import park from './park.js';
 import { itemsOf } from './items.js';
 
-const STAGES = [green, shop, attic, harbor];
+const STAGES = [green, shop, attic, harbor, park];
 const FAR = 600, CENTER = new THREE.Vector3(0, 29, 0);
 const rad = THREE.MathUtils.degToRad;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -74,6 +75,7 @@ function loadStage(def) {
   controls.maxZoom = 8 * reach;
   $('list').classList.toggle('many', items.length > 12);
   $('tray').classList.toggle('many', items.length > 12);
+  $('list').classList.toggle('lots', items.length > 16);                               // 아주 많으면 목록을 두 줄로
   $('list').replaceChildren(...items.map(i => i.li));
   $('list').style.setProperty('--n', items.length);
   restart();
@@ -137,8 +139,10 @@ function firstHit(x, y) {                                       // 선을 쏴서
 }
 function itemAt(x, y, slack) {                                  // 작은 물건이라 살짝 빗나가도 인정
   for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) {
-    const hit = firstHit(x + dx * slack, y + dy * slack);
-    const it = hit && items.find(i => i.mesh === hit.object && !i.foundAt);
+    const px = x + dx * slack, py = y + dy * slack;
+    ray.setFromCamera(ndc.set(px / vw * 2 - 1, 1 - py / vh * 2), camera);
+    if (!ray.intersectObjects(items.filter(i => !i.foundAt).map(i => i.mesh), false).length) continue;   // 넓은 방 전체는 물건에 닿았을 때만 검사한다 (빨라짐)
+    const hit = firstHit(px, py), it = hit && items.find(i => i.mesh === hit.object && !i.foundAt);
     if (it) return it;
   }
 }

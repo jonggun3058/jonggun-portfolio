@@ -15,7 +15,7 @@
 | 01 | `01_포트폴리오_대시보드/` | 명함 스타일 포트폴리오. 모든 프로젝트를 모아 보여 주는 곳이자 **배포 기지** | https://jonggun-portfolio-1218.web.app |
 | 02 | `02_온라인_옷장/` | 옷 사진을 찍어 배경을 지우고 3D 옷걸이 레일에서 보는 앱 | https://jonggun-portfolio-1218.web.app/closet-app/ |
 | 03 | `03_별의_기묘한_모험/` | 4컷 만화 페이지 | https://jonggun-portfolio-1218.web.app/star-comic/ |
-| 04 | `04_복셀_숨은그림찾기/` | 복셀 방 3개(온실·잡화점·다락방)와 항구 마을을 돌려보며 물건을 찾는 숨은그림 찾기 | https://jonggun-portfolio-1218.web.app/voxel-room/ |
+| 04 | `04_복셀_숨은그림찾기/` | 복셀 방 3개(온실·잡화점·다락방)와 항구 마을, 놀이공원을 돌려보며 물건을 찾는 숨은그림 찾기 | https://jonggun-portfolio-1218.web.app/voxel-room/ |
 | — | (외부) 카메라 시뮬레이터 | 이 작업실 밖에 있음, 포트폴리오에 카드만 연결 | https://camera-simulator-one.vercel.app/ |
 | — | (외부) 천체 이벤트 알리미 Look Up | 이 작업실 밖에 있음, 포트폴리오에 카드만 연결 | https://look-up-black.vercel.app/ |
 

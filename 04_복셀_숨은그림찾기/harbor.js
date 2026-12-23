@@ -56,11 +56,11 @@ const flask = c => make(5, 14, 5, g => g.cyl(0, 0, 0, 5, 9, (i, j) => j > 2 && j
 const bollard = () => make(7, 11, 7, g => g.cyl(1, 0, 1, 5, 9, (i, j) => j > 3 && j < 7 ? WHITE : '#2f3036').cyl(0, 9, 0, 7, 2, '#2f3036'));
 const buoy = (c, s = 9) => make(s, s + 3, s, g => g.ball(0, 0, 0, s, (i, j) => j === (s >> 1) ? WHITE : c).box((s >> 1) - 1, s - 1, (s >> 1) - 1, 2, 3, 2, INK));
 const topiary = c => make(11, 18, 11, g => g.cyl(3, 0, 3, 5, 3, '#b5683f').cyl(2, 3, 2, 7, 4, (i, j, k) => (i + j) % 3 ? '#c98350' : '#b5683f').ball(0, 6, 0, 11, (i, j, k) => (i * 5 + j * 3 + k * 7) % 7 === 0 ? '#5f9350' : c));
-const shrub = s => make(s, s, s, g => g.ball(0, -1, 0, s, (i, j, k) => (i * 3 + j * 5 + k * 2) % 6 === 0 ? '#7fae56' : LEAF[(i + k) % 2], s));
-const rock = (s, h) => make(s, h, s, g => g.ball(0, -(h >> 1), 0, s, rockC, h + (h >> 1)));
+export const shrub = s => make(s, s, s, g => g.ball(0, -1, 0, s, (i, j, k) => (i * 3 + j * 5 + k * 2) % 6 === 0 ? '#7fae56' : LEAF[(i + k) % 2], s));
+export const rock = (s, h) => make(s, h, s, g => g.ball(0, -(h >> 1), 0, s, rockC, h + (h >> 1)));
 const oar = (h, c = PLANK[1]) => make(6, h, 2, g => g.box(2, 0, 0, 2, h, 2, c).box(0, 0, 0, 6, 11, 2, (i, j) => (i === 0 || i === 5) && (j === 0 || j === 10) ? undefined : c).box(1, h - 2, 0, 4, 2, 2, c));
-const lampPost = () => make(9, 46, 9, g => g.cyl(2, 0, 2, 5, 3, INK).box(4, 3, 4, 1, 34, 1, INK).cyl(1, 37, 1, 7, 6, (i, j) => j === 0 || j === 5 ? INK : '#fff0b0').cyl(2, 43, 2, 5, 2, INK));
-const seat = () => make(30, 16, 9, g => { for (const x of [2, 26]) g.box(x, 0, 1, 2, 7, 7, IRON); g.box(0, 7, 1, 30, 2, 8, (i, j, k) => k % 3 === 2 ? undefined : PLANK[0]).box(0, 11, 0, 30, 4, 1, PLANK[0]).box(3, 7, 0, 1, 7, 1, IRON).box(26, 7, 0, 1, 7, 1, IRON); });
+export const lampPost = () => make(9, 46, 9, g => g.cyl(2, 0, 2, 5, 3, INK).box(4, 3, 4, 1, 34, 1, INK).cyl(1, 37, 1, 7, 6, (i, j) => j === 0 || j === 5 ? INK : '#fff0b0').cyl(2, 43, 2, 5, 2, INK));
+export const seat = () => make(30, 16, 9, g => { for (const x of [2, 26]) g.box(x, 0, 1, 2, 7, 7, IRON); g.box(0, 7, 1, 30, 2, 8, (i, j, k) => k % 3 === 2 ? undefined : PLANK[0]).box(0, 11, 0, 30, 4, 1, PLANK[0]).box(3, 7, 0, 1, 7, 1, IRON).box(26, 7, 0, 1, 7, 1, IRON); });
 function boat(len, wid, h, c, extra) {
   return make(len, h + 40, wid, g => {
     const m = (len - 1) / 2, half = (i, j) => (wid / 2) * Math.pow(1 - Math.pow(Math.abs(i - m) / (m + 1), 3), .8) * (.72 + .28 * j / h), cz = (wid - 1) / 2;
@@ -68,7 +68,7 @@ function boat(len, wid, h, c, extra) {
     extra?.(g, h);
   });
 }
-const parasol = c => make(23, 30, 23, g => { g.box(11, 0, 11, 1, 28, 1, WHITE); for (let j = 0; j < 5; j++) g.cyl(j * 2, 20 + j, j * 2, 23 - j * 4, 1, (i, _, k) => { const n = 23 - j * 4, a = Math.atan2(k - (n - 1) / 2, i - (n - 1) / 2); return Math.floor((a + Math.PI) / Math.PI * 4) % 2 ? WHITE : c; }); });
+export const parasol = c => make(23, 30, 23, g => { g.box(11, 0, 11, 1, 28, 1, WHITE); for (let j = 0; j < 5; j++) g.cyl(j * 2, 20 + j, j * 2, 23 - j * 4, 1, (i, _, k) => { const n = 23 - j * 4, a = Math.atan2(k - (n - 1) / 2, i - (n - 1) / 2); return Math.floor((a + Math.PI) / Math.PI * 4) % 2 ? WHITE : c; }); });
 
 function build() {
   R.reseed(4242);

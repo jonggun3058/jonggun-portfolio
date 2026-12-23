@@ -1,6 +1,7 @@
 // 찾을 물건: 모양 + 스테이지마다 숨긴 자리
 // at: 가게 안 위치(칸), rot: 보는 방향, view: 힌트가 돌려줄 각도(좌우°, 위아래 라디안)
 import { Grid } from './voxel.js';
+import { horse, bear, ring } from './park.js';
 
 const make = (w, h, d, draw) => { const g = new Grid(w, h, d); draw(g); return g; };
 
@@ -186,6 +187,58 @@ const helmet = make(11, 12, 11, g => {
   g.cyl(0, 0, 0, 11, 2, d).ball(1, 1, 1, 9, c, 10).box(4, 11, 4, 3, 1, 3, d); for (const [x, z, w, dd] of [[3, 9, 5, 2], [0, 3, 2, 5], [9, 3, 2, 5]]) g.box(x, 4, z, w, 5, dd, (i, j, k) => { const s = w === 5 ? i : k; return s === 0 || s === 4 || j === 0 || j === 4 ? d : '#7fd0e6'; });
 });
 
+/* ---------- 놀이공원 ---------- */
+const unicorn = horse('#fbf7f2', '#b58ae0', '#ee8fb0', '#f6c53d');
+const panda = bear('#f4f1ea', '#ffffff', '#2f3036'); for (const x of [2, 5]) panda.box(x, 7, 5, 1, 2, 1, '#2f3036'); panda.box(3, 7, 6, 2, 1, 1, '#2f3036');
+const teapot = make(18, 14, 12, g => {
+  const c = '#e58aa5', w = '#fff3e6';
+  g.ball(3, 0, 0, 12, (i, j, k) => (i * 3 + k * 5 + j * 7) % 17 === 0 ? w : c, 10).cyl(5, 9, 2, 8, 1, w).cyl(6, 10, 3, 6, 1, c).box(8, 11, 5, 2, 2, 2, '#e0b03a');
+  g.box(14, 3, 5, 2, 2, 2, c).box(15, 4, 5, 2, 3, 2, c).box(16, 7, 5, 2, 3, 2, c).box(1, 7, 5, 3, 1, 2, c).box(0, 3, 5, 1, 5, 2, c).box(1, 2, 5, 3, 1, 2, c);
+});
+const caterpillar = make(24, 13, 9, g => {
+  [0, 5, 10].forEach((x, n) => g.ball(x, 1, 1, 7, n % 2 ? '#3f8a7c' : '#5cb0a0').box(x + 2, 0, 1, 1, 1, 7, '#2b2b30').box(x + 4, 0, 1, 1, 1, 7, '#2b2b30'));
+  g.ball(15, 1, 0, 9, '#5cb0a0').box(18, 9, 2, 1, 3, 1, '#2b2b30').box(18, 9, 6, 1, 3, 1, '#2b2b30').set(18, 12, 2, '#f2c84b').set(18, 12, 6, '#f2c84b').box(23, 5, 2, 1, 2, 2, '#ffffff').box(23, 5, 5, 1, 2, 2, '#ffffff').set(23, 5, 3, '#17171b').set(23, 5, 5, '#17171b').box(23, 3, 3, 1, 1, 3, '#d5453f');
+});
+const donut = ring(13, 4, (i, j, k) => j === 0 ? '#dba25a' : j === 1 ? '#e2b070' : (i * 7 + k * 5 + j) % 11 === 0 ? ['#ffffff', '#f2c84b', '#4fb3e0'][(i + k) % 3] : '#ef7fa6');
+const crocodile = make(27, 8, 8, g => {
+  const a = '#66703f', b = '#515a33';
+  g.box(6, 0, 1, 12, 5, 6, (i, j, k) => j === 4 && (k === 0 || k === 5) ? undefined : (i * 3 + j * 5 + k * 7) % 9 < 2 ? b : a).box(0, 1, 3, 6, 2, 2, a).box(3, 0, 2, 3, 4, 4, a).box(18, 0, 1, 9, 3, 6, a).box(18, 3, 2, 3, 2, 4, a).box(18, 5, 2, 2, 2, 1, '#f2efe6').box(18, 5, 5, 2, 2, 1, '#f2efe6').set(19, 6, 2, '#17171b').set(19, 6, 5, '#17171b').set(26, 3, 2, b).set(26, 3, 5, b);
+  for (let x = 6; x < 18; x += 3) g.box(x, 5, 3, 1, 1, 2, b); for (let x = 20; x < 26; x += 2) g.set(x, 1, 0, '#ffffff').set(x, 1, 7, '#ffffff');
+});
+const dino = make(17, 22, 9, g => {
+  const c = (i, j, k) => (i * 3 + j * 5 + k * 7) % 11 === 0 ? '#6fae54' : (i + j + k) % 2 ? '#4a8843' : '#437c3d';
+  g.box(4, 5, 1, 9, 6, 7, c).box(1, 5, 3, 3, 3, 3, c).box(0, 4, 3, 2, 2, 3, c).box(11, 10, 3, 3, 8, 3, c).box(11, 17, 2, 6, 4, 5, c).set(14, 19, 1, '#ffffff').set(14, 19, 7, '#ffffff').box(15, 19, 1, 1, 1, 1, '#17171b').box(15, 19, 7, 1, 1, 1, '#17171b');
+  for (const x of [4, 10]) for (const z of [1, 5]) g.box(x, 0, z, 3, 5, 3, c); for (const [x, y] of [[4, 11], [7, 11], [10, 13]]) g.box(x, y, 4, 2, 2, 1, '#8cc46a');
+});
+const pin = make(5, 15, 5, g => g.cyl(0, 0, 0, 5, 7, '#f7f4ec').cyl(1, 7, 1, 3, 3, (i, j) => j === 1 ? '#f7f4ec' : '#d5303f').cyl(0, 10, 0, 5, 4, (i, j, k) => (j === 0 || j === 3) && Math.hypot(i - 2, k - 2) > 1.5 ? undefined : '#f7f4ec').cyl(1, 14, 1, 3, 1, '#f7f4ec'));
+const pinwheel = make(11, 19, 4, g => g.box(5, 0, 0, 1, 14, 1, '#f2efe6').art(0, 8, 1, ['rrr...yyyy.', 'rrrr..yyy..', '.rrrr.yy...', '..rrrryy...', '....rkkkbbb', '...gkkkbbbb', 'gggggkb....', '...ppggb...', '...pp.gggg.', '..ppp..gggg', '.pppp...ggg'], { r: '#d5453f', y: '#f2c84b', b: '#3f7fae', g: '#4f9a8c', p: '#ee8fb0', k: '#ffffff' }, 2).box(5, 13, 3, 1, 1, 1, '#33302f'));
+const basketball = make(11, 11, 11, g => g.ball(0, 0, 0, 11, (i, j, k) => i === 5 || j === 5 || Math.abs(Math.hypot(i - 5, (j - 5) * .6) - 4) < .45 && k !== 5 ? '#33241a' : '#e07a2a'));
+const jellyfish = make(9, 17, 9, g => {
+  g.ball(0, 8, 0, 9, (i, j, k) => j < 3 ? undefined : (i * 3 + k * 5 + j) % 9 === 0 ? '#ffd9ec' : '#f08ac0', 9).cyl(0, 10, 0, 9, 1, '#d9669f').box(2, 13, 8, 1, 2, 1, '#17171b').box(6, 13, 8, 1, 2, 1, '#17171b');
+  for (const [x, z, n] of [[1, 3, 8], [3, 1, 5], [5, 7, 7], [7, 4, 9], [3, 6, 10], [4, 4, 6]]) for (let j = 0; j < n; j++) g.set(x + (j >> 1) % 2, 9 - j, z, j % 3 ? '#f7b3d6' : '#d9669f');
+});
+const broccoli = make(14, 16, 14, g => {
+  g.cyl(5, 0, 5, 5, 8, '#b4d483').box(3, 5, 6, 3, 3, 3, '#b4d483').box(9, 5, 5, 3, 3, 3, '#b4d483');
+  for (const [x, y, z, s] of [[0, 6, 3, 7], [7, 6, 2, 7], [3, 6, 7, 7], [4, 7, 0, 6], [3, 9, 3, 7], [6, 8, 6, 6]]) g.ball(x, y, z, s, (i, j, k) => (i * 5 + j * 3 + k * 7) % 4 === 0 ? '#5fa04f' : '#38733a');
+});
+const elephant = make(12, 13, 17, g => {
+  const a = (i, j, k) => (i * 3 + j * 5 + k * 7) % 11 < 3 ? '#8d918e' : '#a3a7a2', d = '#8d918e';
+  g.box(2, 3, 1, 8, 8, 9, a); for (const [x, z] of [[2, 1], [7, 1], [2, 7], [7, 7]]) g.box(x, 0, z, 3, 3, 3, d);
+  g.box(3, 5, 10, 6, 7, 4, a).box(0, 5, 10, 3, 7, 2, (i, j) => i === 0 && (j === 0 || j === 6) ? undefined : '#b9aeb0').box(9, 5, 10, 3, 7, 2, (i, j) => i === 2 && (j === 0 || j === 6) ? undefined : '#b9aeb0').box(5, 1, 14, 2, 7, 2, a).box(5, 1, 16, 2, 2, 1, a).box(4, 4, 14, 1, 2, 2, '#fffaf0').box(7, 4, 14, 1, 2, 2, '#fffaf0').set(3, 9, 13, '#17171b').set(8, 9, 13, '#17171b').box(5, 5, 0, 1, 4, 1, d);
+});
+const pencil = make(3, 18, 3, g => g.box(0, 0, 0, 3, 2, 3, '#e8879c').box(0, 2, 0, 3, 1, 3, '#b9bcc0').box(0, 3, 0, 3, 11, 3, (i, j, k) => i === 1 && k === 1 ? undefined : (i + k) % 2 ? '#e0a52a' : '#f6c53d').box(0, 14, 0, 3, 2, 3, '#e8c99a').box(1, 16, 1, 1, 2, 1, '#2b2b30'));
+const burger = make(10, 10, 10, g => g.cyl(0, 0, 0, 10, 2, '#d99a4e').cyl(0, 2, 0, 10, 2, '#6b3f28').box(0, 4, 0, 10, 1, 10, (i, j, k) => (i === 0 || i === 9) && (k === 0 || k === 9) ? undefined : '#f6c53d').cyl(0, 5, 0, 10, 1, (i, j, k) => (i + k) % 3 ? '#6fb04f' : '#d5453f').ball(0, 3, 0, 10, (i, j, k) => j < 3 ? undefined : j > 4 && (i * 5 + k * 3) % 7 === 0 ? '#fff0cf' : '#d99a4e', 7));
+const trophy = make(11, 14, 7, g => {
+  const c = '#f0bd35', d = '#d29a22';
+  g.box(2, 0, 0, 7, 3, 7, '#5a3a26').box(4, 1, 6, 3, 1, 1, c).cyl(4, 3, 2, 3, 3, d).cyl(2, 6, 0, 7, 7, (i, j, k) => j < 2 && Math.hypot(i - 3, k - 3) > 2.3 ? undefined : (i + j) % 5 === 0 ? '#ffe08a' : c).cyl(3, 12, 1, 5, 1, d).box(0, 8, 3, 1, 4, 1, c).box(10, 8, 3, 1, 4, 1, c).box(1, 7, 3, 1, 1, 1, c).box(9, 7, 3, 1, 1, 1, c).box(1, 12, 3, 1, 1, 1, c).box(9, 12, 3, 1, 1, 1, c);
+});
+const magichat = make(12, 14, 12, g => g.cyl(0, 0, 0, 12, 1, '#2f2d38').cyl(2, 1, 2, 8, 7, (i, j) => j < 2 ? '#d5303f' : '#2f2d38').cyl(3, 7, 3, 6, 1, '#17161c').ball(3, 6, 3, 6, '#f6f1ea', 5).box(4, 10, 5, 1, 4, 2, '#f6f1ea').box(7, 10, 5, 1, 4, 2, '#f6f1ea').set(4, 9, 8, '#17171b').set(7, 9, 8, '#17171b'));
+const raccoon = make(10, 12, 11, g => {
+  const a = '#8b8f95', d = '#3a3b42', w = '#ece8df';
+  g.box(2, 0, 4, 6, 6, 4, (i, j, k) => k === 3 && i > 0 && i < 5 ? w : a).box(1, 5, 4, 8, 5, 5, (i, j, k) => k === 4 ? (j === 2 || j === 3) && i !== 3 && i !== 4 ? d : j > 3 ? a : w : a).box(1, 10, 5, 2, 2, 2, d).box(7, 10, 5, 2, 2, 2, d).set(3, 7, 8, w).set(6, 7, 8, w).box(4, 5, 9, 2, 2, 1, w).set(4, 7, 9, d).set(5, 7, 9, d).box(2, 0, 7, 2, 1, 3, d).box(6, 0, 7, 2, 1, 3, d);
+  g.box(3, 1, 0, 4, 9, 4, (i, j) => (j >> 1) % 2 ? d : a);
+});
+
 const SHAPES = {
   camera: ['카메라', camera], hanger: ['옷걸이', hanger], star: ['별', star], telescope: ['망원경', telescope], cat: ['고양이', cat], key: ['열쇠', key],
   duck: ['오리', duck], teacup: ['찻잔', teacup], boat: ['종이배', boat], die: ['주사위', die], mushroom: ['버섯', mushroom], snail: ['달팽이', snail],
@@ -195,6 +248,9 @@ const SHAPES = {
   hourglass: ['모래시계', hourglass], mouse: ['생쥐', mouse], sock: ['양말', sock], gameboy: ['게임기', gameboy], watch: ['회중시계', watch],
   penguin: ['펭귄', penguin], octopus: ['문어', octopus], crab: ['게', crab], carp: ['물고기', carp], submarine: ['잠수함', submarine], turtle: ['거북이', turtle], icecream: ['아이스크림', icecream],
   parrot: ['앵무새', parrot], letter: ['편지 병', letter], bell: ['종', bell], conch: ['소라', conch], guitar: ['기타', guitar], gem: ['보석', gem], squirrel: ['다람쥐', squirrel], chest: ['보물상자', chest], helmet: ['잠수 헬멧', helmet],
+  unicorn: ['유니콘', unicorn], teapot: ['찻주전자', teapot], caterpillar: ['애벌레', caterpillar], donut: ['도넛', donut], crocodile: ['악어', crocodile], dino: ['공룡', dino], panda: ['판다', panda], pin: ['볼링핀', pin],
+  pinwheel: ['바람개비', pinwheel], basketball: ['농구공', basketball], jellyfish: ['해파리', jellyfish], broccoli: ['브로콜리', broccoli], elephant: ['코끼리', elephant], pencil: ['연필', pencil], burger: ['햄버거', burger],
+  trophy: ['트로피', trophy], magichat: ['마술 모자', magichat], raccoon: ['너구리', raccoon],
 };
 
 // 스테이지별로 숨긴 자리
@@ -253,6 +309,28 @@ const PLACES = {
     squirrel:  { at: [78, 10, 60], rot: 1, view: [110, 0.78], hard: true },
     chest:     { at: [266, 10, 105], rot: 1, view: [90, 0.78], hard: true },
     helmet:    { at: [161, 10, 124], rot: 1, view: [120, 0.78], hard: true },
+  },
+  park: {
+    unicorn:    { at: [43, 14, 135], rot: 2, view: [-130, 1.35] },
+    teapot:     { at: [132, 13, 138], rot: 0, view: [-70, 1.1] },
+    caterpillar: { at: [234, 10, 61], rot: 0, view: [-160, 0.78] },
+    donut:      { at: [222, 8, 278], rot: 0, view: [-110, 0.78] },
+    crocodile:  { at: [158, 8, 274], rot: 0, view: [170, 0.78] },
+    dino:       { at: [125, 10, 226], rot: 0, view: [-30, 0.78] },
+    panda:      { at: [85, 24, 309], rot: 0, view: [-40, 1.22] },
+    pin:        { at: [37, 24, 309], rot: 0, view: [-60, 0.78] },
+    pinwheel:   { at: [76, 10, 354], rot: 0, view: [-10, 0.88] },
+    basketball: { at: [380, 10, 358], rot: 0, view: [10, 1.35] },
+    jellyfish:  { at: [171, 38, 334], rot: 0, view: [110, 1.35] },
+    broccoli:   { at: [380, 10, 314], rot: 0, view: [20, 0.88] },
+    elephant:   { at: [164, 10, 220], rot: 0, view: [30, 0.78] },
+    pencil:     { at: [244, 10, 175], rot: 0, view: [-140, 0.88] },
+    ufo:        { at: [314, 12, 304], rot: 0, view: [-120, 0.78] },
+    burger:     { at: [272, 10, 221], rot: 0, view: [-30, 0.98] },
+    trophy:     { at: [25, 10, 190], rot: 0, view: [90, 0.88], hard: true },
+    magichat:   { at: [388, 10, 189], rot: 1, view: [-130, 0.78], hard: true },
+    raccoon:    { at: [255, 10, 134], rot: 2, view: [-160, 0.88], hard: true },
+    gameboy:    { at: [84, 10, 286], rot: 1, view: [90, 0.88], hard: true },
   },
 };
 export const itemsOf = stage => Object.entries(PLACES[stage]).map(([id, p]) => ({ id, name: SHAPES[id][0], grid: SHAPES[id][1], ...p }));

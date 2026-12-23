@@ -1,5 +1,5 @@
 // 숨길 자리 계산기 (컴퓨터에서만 쓰는 도구, 배포하지 않음)
-//   node 자리찾기.mjs 점검 green|shop|attic|harbor       지금 자리가 겹치는지, 얼마나 보이는지, 가장 잘 보이는 각도
+//   node 자리찾기.mjs 점검 green|shop|attic|harbor|park       지금 자리가 겹치는지, 얼마나 보이는지, 가장 잘 보이는 각도
 //   node 자리찾기.mjs 가구 green                     가구끼리 겹친 곳 (방 파일의 줄 번호로 알려 준다)
 //   node 자리찾기.mjs 후보 green rabbit 0.2 0.4 토끼.json   물건 하나의 후보 자리 (보이는 각도 비율의 최소·최대)
 //   node 자리찾기.mjs 고르기 green *.json                    후보들 중 서로 멀리 떨어진 조합 고르기
@@ -12,10 +12,10 @@ fs.mkdirSync(tmp + '/node_modules/three', { recursive: true });
 fs.writeFileSync(tmp + '/package.json', '{"type":"module"}');
 fs.writeFileSync(tmp + '/node_modules/three/package.json', '{"type":"module","main":"index.js"}');
 fs.writeFileSync(tmp + '/node_modules/three/index.js', 'export class Color{}');
-for (const f of ['voxel', 'props', 'items', 'greenhouse', 'shop', 'attic', 'harbor']) fs.copyFileSync(`${src}/${f}.js`, `${tmp}/${f}.js`);
+for (const f of ['voxel', 'props', 'items', 'greenhouse', 'shop', 'attic', 'harbor', 'park']) fs.copyFileSync(`${src}/${f}.js`, `${tmp}/${f}.js`);
 globalThis.document = { createElement: () => ({ getContext: () => ({ fillText() {}, getImageData: () => ({ data: new Uint8Array(90 * 14 * 4) }) }) }) };
 const [, , mode, stage, ...rest] = process.argv;
-const def = (await import(`${tmp}/${{ green: 'greenhouse', shop: 'shop', attic: 'attic', harbor: 'harbor' }[stage]}.js`)).default;
+const def = (await import(`${tmp}/${{ green: 'greenhouse', shop: 'shop', attic: 'attic', harbor: 'harbor', park: 'park' }[stage]}.js`)).default;
 const { itemsOf, shapeOf } = await import(`${tmp}/items.js`);
 const { Grid } = await import(`${tmp}/voxel.js`);
 fs.rmSync(tmp, { recursive: true });
@@ -24,7 +24,7 @@ fs.rmSync(tmp, { recursive: true });
 const overlaps = new Map();
 if (mode === '가구') {
   const owner = new Map(), lines = [], stamps = []; let op = 0, depth = 0;
-  const big = g => g.nx === def.nx && g.nz === def.nz && g.ny > 60, file = { green: 'greenhouse', shop: 'shop', attic: 'attic', harbor: 'harbor' }[stage];
+  const big = g => g.nx === def.nx && g.nz === def.nz && g.ny > 60, file = { green: 'greenhouse', shop: 'shop', attic: 'attic', harbor: 'harbor', park: 'park' }[stage];
   const code = fs.readFileSync(`${src}/${file}.js`, 'utf8').split('\n'), helper = n => /=> (g\.stamp|put)\(p,/.test(code[n - 1]);   // 놓기 도우미가 아니라 실제로 부른 줄
   for (const f of ['stamp', 'box', 'cyl', 'ball', 'set']) { const old = Grid.prototype[f]; Grid.prototype[f] = function (...a) {
     if (!big(this)) return old.apply(this, a);
@@ -83,8 +83,8 @@ const COARSE = [0.8, 1.0, 1.2, 1.38].flatMap(p => range(-180, 180, 15).map(a => 
 const FINE = [0.78, 0.88, 0.98, 1.1, 1.22, 1.35].flatMap(p => range(-180, 180, 10).map(a => view(a, p)));
 const START = view(...def.start);
 const pct = ([a, b]) => b ? a / b : 0;
-const FLAT = ['hanger', 'star', 'key', 'butterfly', 'carrot', 'moon', 'sock', 'boat', 'snail', 'carp', 'submarine'];           // 앞뒤가 같은 납작한 모양
-const ROUND = ['die', 'ladybug', 'strawhat', 'acorn', 'ufo', 'saturn', 'mushroom', 'crown', 'hourglass', 'rocket', 'telescope', 'teacup', 'icecream', 'letter', 'bell', 'conch', 'gem', 'turtle'];   // 어디서 봐도 알아보는 모양
+const FLAT = ['hanger', 'star', 'key', 'butterfly', 'carrot', 'moon', 'sock', 'boat', 'snail', 'carp', 'submarine', 'caterpillar', 'crocodile', 'dino', 'pinwheel'];           // 앞뒤가 같은 납작한 모양
+const ROUND = ['die', 'ladybug', 'strawhat', 'acorn', 'ufo', 'saturn', 'mushroom', 'crown', 'hourglass', 'rocket', 'telescope', 'teacup', 'icecream', 'letter', 'bell', 'conch', 'gem', 'turtle', 'teapot', 'donut', 'pin', 'basketball', 'jellyfish', 'broccoli', 'pencil', 'burger', 'trophy', 'magichat'];   // 어디서 봐도 알아보는 모양
 const facing = (id, sh, v) => { const h = Math.hypot(v.d[0], v.d[2]), f = (sh.front[0] * v.d[0] + sh.front[1] * v.d[2]) / h; return ROUND.includes(id) ? 1 : FLAT.includes(id) ? Math.abs(f) : f; };
 function best(sh, at, id) {                                           // 넓게 보이면서 물건의 앞면이 카메라를 향하는 각도
   let top = null;
@@ -125,8 +125,9 @@ if (mode === '근처') for (const id of names(rest[0])) {
   console.log(id, c.length); if (c[0]) console.log(line(id, c[0].rot, c[0].at));
 }
 if (mode === '구석') {                                             // 정해 준 상자 안에서 가장 덜 보이는 자리
-  const [id, box, lo = .03, hi = .3] = rest, c = candidates(id, names(box).map(Number), 1, +lo, +hi).map(k => ({ ...k, b: best(shape(id, k.rot), k.at, id) })).filter(k => k.b?.pct >= .8).sort((a, b) => a.r - b.r);
-  console.log(id, box, c.length); for (const k of c.slice(0, 2)) console.log(line(id, k.rot, k.at));
+  const [id, box, lo = .03, hi = .3, step = 3] = rest, all = candidates(id, names(box).map(Number), +step, +lo, +hi).sort((a, b) => a.r - b.r), good = [];
+  for (const k of all.slice(0, 60)) { k.b = best(shape(id, k.rot), k.at, id); if (k.b?.pct >= .8) good.push(k); if (good.length > 2) break; }   // 덜 보이는 순으로 몇 개만 정밀 계산
+  console.log(id, box, all.length); for (const k of good) console.log(line(id, k.rot, k.at));
 }
 if (mode === '비키기') for (const id of names(rest[0])) {             // 겹치지 않는 가장 가까운 자리 (옆으로 한 칸 여유)
   const it = itemsOf(stage).find(i => i.id === id), sh = shape(id, it.rot), R = +(rest[1] || 12), out = [];

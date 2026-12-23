@@ -28,6 +28,7 @@
   #list li.done { color:#2f7d4f; font-weight:700; }
   #list li.done img { opacity:.25; }
   #list li.hard img { border-radius:8px; outline:2px dashed var(--accent); outline-offset:-1px; }
+  #list.lots { grid-template-columns:repeat(10,64px); }
   #tools { display:flex; gap:8px; }
   button { font:inherit; font-size:15px; min-height:44px; padding:0 14px; border:0; border-radius:6px; background:var(--ink); color:var(--cream); cursor:pointer; white-space:nowrap; }
   button:disabled { opacity:.4; cursor:default; }
@@ -38,6 +39,7 @@
   @media (max-width:1180px) {
     #tray.many { flex-direction:column; gap:8px; }
     #list.many { grid-template-columns:repeat(8,58px); }
+    #list.lots { grid-template-columns:repeat(10,64px); }
   }
   @media (max-width:900px) {
     #stages { position:static; flex-flow:row wrap; justify-content:center; gap:4px; margin-bottom:8px; }
@@ -45,11 +47,14 @@
     #tray { flex-direction:column; gap:8px; padding-inline:8px; }
     #list { grid-template-columns:repeat(6,1fr); width:100%; max-width:480px; }
     #list.many { grid-template-columns:repeat(8,1fr); }
+    #list.lots { grid-template-columns:repeat(7,1fr); }
     #list.many li { font-size:10px; }
     #list img { width:34px; height:34px; }
   }
   @media (max-width:480px) {
-    #stages { display:grid; grid-template-columns:1fr 1fr; width:fit-content; margin-inline:auto; }
+    #stages { display:grid; grid-template-columns:repeat(3,auto); width:fit-content; margin-inline:auto; }
+    #stages button { padding:4px 6px; font-size:12px; }
+    #stages small { font-size:11px; }
     #msg { font-size:15px; padding-inline:10px; }
   }
 </style>
